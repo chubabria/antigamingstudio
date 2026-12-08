@@ -1,0 +1,17 @@
+{
+  "name": "antigamingstudio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/noto-sans-georgian": "^5.3.2",
+    "@fontsource/anton": "^5.3.1",
+    "@fontsource/barlow": "^5.3.1",
+    "@fontsource/chakra-petch": "^5.3.1",
+    "astro": "^7.4.14"
+  }
+}
