@@ -1,229 +1,107 @@
 ---
-import '@fontsource/anton';
-import '@fontsource/barlow/400.css';
-import '@fontsource/barlow/600.css';
-import '@fontsource/chakra-petch/600.css';
-import '@fontsource/chakra-petch/700.css';
-import '@fontsource-variable/noto-sans-georgian/wdth.css';
-import { t, steam, itch, links, games } from '../i18n.js';
+import Base from '../layouts/Base.astro';
+import GameCard from './GameCard.astro';
+import { t, origin, steam, itch, links, games } from '../data.js';
 
 const { lang } = Astro.props;
 const c = t[lang];
-const year = new Date().getFullYear();
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const url = (p) => base + c.prefix + p;
+const featured = games.find((g) => g.featured);
+const rest = games.filter((g) => !g.featured);
+
+const website = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Anti-Gaming Studio',
+  url: origin + '/',
+  inLanguage: ['ka', 'en'],
+  publisher: { '@id': origin + '/#org' },
+};
 ---
-<!doctype html>
-<html lang={c.htmlLang}>
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{c.title}</title>
-    <meta name="description" content={c.description} />
-    <link rel="icon" type="image/png" href={`${base}/favicon.png`} />
-    <link rel="alternate" hreflang="ka" href="https://antigamingstudio.ge/" />
-    <link rel="alternate" hreflang="en" href="https://antigamingstudio.ge/en/" />
-    <meta property="og:title" content={c.title} />
-    <meta property="og:description" content={c.description} />
-    <meta property="og:image" content="https://antigamingstudio.ge/img/logo.jpg" />
-  </head>
-  <body>
-    <header class="top">
-      <div class="wrap top-in">
-        <a class="logo" href={base + c.home}>
-          <img src={`${base}/img/mark.png`} alt="" width="34" height="34" />
-          <span>ANTI GAMING</span>
+<Base lang={lang} path="/" title={c.home.title} description={c.home.description} jsonld={[website]}>
+  <section class="hero line">
+    <div class="wrap hero-in">
+      <div class="hero-text">
+        <p class="kicker label"><i></i>{c.hero.kicker}</p>
+        <h1 class="display">Plague Doctor <em>VS</em> The Profane</h1>
+        <p class="lead">{c.hero.lead}</p>
+        <div class="actions">
+          <a class="btn primary" href={steam} target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="m6 11 6 6 6-6"></path><path d="M4 21h16"></path></svg>
+            {c.hero.primary}
+          </a>
+          <a class="btn ghost" href={url('/games/')}>{c.hero.secondary}</a>
+        </div>
+        <ul class="tags label">{c.hero.tags.map((x) => <li>{x}</li>)}</ul>
+      </div>
+      <div class="hero-art">
+        <a href={url(`/games/${featured.slug}/`)}>
+          <img src={base + featured.img} alt={`${featured.name} — ${featured[lang].tag}`} width="460" height="215" />
         </a>
-        <nav class="label" aria-label="Main">
-          <div class="navlinks">
-            <a href="#games">{c.nav.games}</a>
-            <a href="#about">{c.nav.about}</a>
-            <a href="#contact">{c.nav.contact}</a>
-          </div>
-          <a class="lang" href={base + c.switchHref}>{c.switchLabel}</a>
-          <a class="btn primary small" href={steam} target="_blank" rel="noopener">{c.nav.wishlist}</a>
-        </nav>
+        <div class="areas">
+          {c.hero.areas.map((a, i) => (
+            <div>
+              <span class="label">{c.hero.area} 0{i + 1}</span>
+              <strong>{a}</strong>
+            </div>
+          ))}
+        </div>
+        <a class="textlink" href={url(`/games/${featured.slug}/`)}>{c.hero.more}</a>
       </div>
-    </header>
+    </div>
+  </section>
 
-    <main>
-      <section class="hero line">
-        <div class="wrap hero-in">
-          <div class="hero-text">
-            <p class="kicker label"><i></i>{c.hero.kicker}</p>
-            <h1 class="display">Plague Doctor <em>VS</em> The Profane</h1>
-            <p class="lead">{c.hero.lead}</p>
-            <div class="actions">
-              <a class="btn primary" href={steam} target="_blank" rel="noopener">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="m6 11 6 6 6-6"></path><path d="M4 21h16"></path></svg>
-                {c.hero.primary}
-              </a>
-              <a class="btn ghost" href="#games">{c.hero.secondary}</a>
-            </div>
-            <ul class="tags label">{c.hero.tags.map((x) => <li>{x}</li>)}</ul>
-          </div>
-          <div class="hero-art">
-            <a href={steam} target="_blank" rel="noopener">
-              <img src={`${base}/img/plague-doctor.jpg`} alt="Plague Doctor VS The Profane" width="460" height="215" />
-            </a>
-            <div class="areas">
-              {c.hero.areas.map((a, i) => (
-                <div>
-                  <span class="label">{c.hero.area} 0{i + 1}</span>
-                  <strong>{a}</strong>
-                </div>
-              ))}
-            </div>
-          </div>
+  <section id="games" class="line">
+    <div class="wrap games-in">
+      <div class="head">
+        <div>
+          <p class="kicker label">{c.games.kicker}</p>
+          <h2 class="display">{c.games.heading}</h2>
         </div>
-      </section>
+        <a class="btn ghost small" href={itch} target="_blank" rel="noopener">{c.games.all}</a>
+      </div>
+      <div class="games">
+        {rest.map((g, i) => <GameCard game={g} lang={lang} tall={i < 2} />)}
+      </div>
+    </div>
+  </section>
 
-      <section id="games" class="line">
-        <div class="wrap games-in">
-          <div class="head">
-            <div>
-              <p class="kicker label">{c.games.kicker}</p>
-              <h2 class="display">{c.games.heading}</h2>
-            </div>
-            <a class="btn ghost small" href={itch} target="_blank" rel="noopener">{c.games.all}</a>
-          </div>
+  <section id="about" class="line">
+    <div class="wrap about-in">
+      <div class="about-head">
+        <p class="kicker label">{c.about.kicker}</p>
+        <h2 class="display">{c.about.heading}</h2>
+      </div>
+      <div class="about-body">
+        {c.about.body.map((p) => <p>{p}</p>)}
+        <a class="textlink" href={url('/studio/')}>{c.about.more}</a>
+      </div>
+    </div>
+  </section>
 
-          <div class="games">
-            {games.map((g) => (
-              <a class:list={['card', { wide: g.wide }]} href={g.href} target="_blank" rel="noopener">
-                <div class="art">
-                  <img src={base + g.img} alt={g.name} loading="lazy" />
-                  {g[lang].badge && <span class="badge label">{g[lang].badge}</span>}
-                </div>
-                <div class="card-body">
-                  <p class="meta label">{g[lang].tag}</p>
-                  <h3 class="display">{g.name}</h3>
-                  <p>{g[lang].text}</p>
-                  <span class="cta label">{g[lang].cta ?? c.games.cta}</span>
-                </div>
-              </a>
-            ))}
-          </div>
+  <section id="contact" class="line">
+    <div class="wrap contact-in">
+      <div class="banner">
+        <div>
+          <h2 class="display">{c.contact.heading}</h2>
+          <p>{c.contact.text}</p>
         </div>
-      </section>
-
-      <section id="about" class="line">
-        <div class="wrap about-in">
-          <div class="about-head">
-            <p class="kicker label">{c.about.kicker}</p>
-            <h2 class="display">{c.about.heading}</h2>
-          </div>
-          <div class="about-body">{c.about.body.map((p) => <p>{p}</p>)}</div>
-        </div>
-      </section>
-
-      <section id="contact" class="line">
-        <div class="wrap contact-in">
-          <div class="banner">
-            <div>
-              <h2 class="display">{c.contact.heading}</h2>
-              <p>{c.contact.text}</p>
-            </div>
-            <div class="banner-links">
-              {links.map((l, i) => (
-                <a class:list={['btn', i === 0 ? 'dark' : 'outline']} href={l.href} target="_blank" rel="noopener">{l.name}</a>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer>
-      <div class="wrap foot label">
-        <div class="foot-brand">
-          <img src={`${base}/img/mark.png`} alt="" width="22" height="22" />
-          <span>© {year} Anti-Gaming Studio</span>
-        </div>
-        <div class="foot-links">
-          {links.map((l) => <a href={l.href} target="_blank" rel="noopener">{l.name}</a>)}
+        <div class="banner-links">
+          {links.map((l, i) => (
+            <a class:list={['btn', i === 0 ? 'dark' : 'outline']} href={l.href} target="_blank" rel="noopener">{l.name}</a>
+          ))}
         </div>
       </div>
-    </footer>
-  </body>
-</html>
+    </div>
+  </section>
+</Base>
 
-<style is:global>
-  :root {
-    --bg: #0a0a0b;
-    --panel: #121214;
-    --line: #222226;
-    --line-2: #26262b;
-    --text: #f2f2f0;
-    --soft: #c9c9cd;
-    --muted: #9b9ba1;
-    --nav: #b4b4b9;
-    --red: #e11d2a;
-    --red-dark: #c5121e;
-    --red-text: #ff4d4d;
-    --ka: 'Noto Sans Georgian Variable';
-    --display: 'Anton', var(--ka), sans-serif;
-    --label: 'Chakra Petch', var(--ka), sans-serif;
-    --body: 'Barlow', var(--ka), system-ui, sans-serif;
-    color-scheme: dark;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0; background: var(--bg); color: var(--text);
-    font-family: var(--body); font-size: 17px; line-height: 1.55;
-  }
-  a { color: inherit; text-decoration: none; }
-  h1, h2, h3, p, ul { margin: 0; padding: 0; }
-  img { display: block; max-width: 100%; }
-  section[id] { scroll-margin-top: 76px; }
-
-  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 32px; }
-  .line { border-bottom: 1px solid var(--line); }
-
-  /* Anton-ს ქართული ასოები არ აქვს: ქართული ტექსტი გადადის შევიწროებულ, მსხვილ Noto-ზე */
-  .display {
-    font-family: var(--display); font-weight: 800; font-stretch: 70%;
-    font-synthesis: none; text-transform: uppercase; line-height: 1;
-  }
-  :lang(ka) .display { line-height: 1.12; }
-  .label {
-    font-family: var(--label); font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em;
-  }
-
-  .btn {
-    display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 26px;
-    font-family: var(--label); font-size: 16px; font-weight: 700; letter-spacing: 0.08em;
-    text-transform: uppercase; transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-  }
-  .btn.small { min-height: 44px; padding: 0 18px; font-size: 14px; }
-  .btn.primary { background: var(--red); color: #fff; }
-  .btn.primary:hover { background: var(--red-dark); }
-  .btn.ghost { border: 1px solid #4a4a50; color: #d6d6da; }
-  .btn.ghost:hover { border-color: var(--text); color: var(--text); }
-  .btn.dark { background: var(--bg); color: #fff; }
-  .btn.dark:hover { background: #000; }
-  .btn.outline { border: 2px solid #fff; color: #fff; }
-  .btn.outline:hover { background: #fff; color: var(--red); }
-
-  .kicker { color: var(--red-text); font-size: 14px; letter-spacing: 0.14em; display: flex; align-items: center; gap: 12px; }
-  .kicker i { width: 10px; height: 10px; background: var(--red-text); flex: none; }
-
-  /* header */
-  .top { position: sticky; top: 0; z-index: 10; background: rgba(10, 10, 11, 0.94); border-bottom: 1px solid var(--line); }
-  .top-in { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 76px; }
-  .logo { display: flex; align-items: center; gap: 12px; font-family: 'Anton', sans-serif; font-size: 22px; letter-spacing: 0.06em; line-height: 1; white-space: nowrap; }
-  .top nav { display: flex; align-items: center; gap: 20px; font-size: 14px; }
-  .navlinks { display: flex; gap: 28px; margin-right: 8px; color: var(--nav); }
-  .navlinks a:hover { color: var(--text); }
-  .lang { border: 1px solid #2e2e33; padding: 6px 10px; color: var(--nav); letter-spacing: 0.06em; }
-  .lang:hover { border-color: var(--text); color: var(--text); }
-
-  /* hero */
+<style>
   .hero-in { display: flex; flex-wrap: wrap; align-items: center; gap: 56px; padding-top: 88px; padding-bottom: 96px; }
   .hero-text { flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 28px; }
-  h1 { font-size: clamp(52px, 6.4vw, 92px); line-height: 0.95 !important; letter-spacing: 0.01em; font-weight: 400 !important; }
-  h1 em { font-style: normal; color: var(--red-text); }
-  .lead { max-width: 540px; font-size: 19px; color: var(--soft); }
+  h1 { font-weight: 400; }
+  .lead { max-width: 540px; }
   .actions { display: flex; flex-wrap: wrap; gap: 12px; }
   .tags { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px; letter-spacing: 0.08em; color: var(--nav); }
   .tags li { border: 1px solid #2e2e33; padding: 6px 12px; }
@@ -234,35 +112,14 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   .areas span { display: block; font-size: 12px; letter-spacing: 0.12em; color: var(--muted); }
   .areas strong { font-weight: 600; font-size: 16px; line-height: 1.3; display: block; }
 
-  /* games */
   .games-in { padding-top: 104px; padding-bottom: 112px; display: flex; flex-direction: column; gap: 48px; }
   .head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; }
   .head > div, .about-head { display: flex; flex-direction: column; gap: 12px; }
-  h2 { font-size: clamp(40px, 4.4vw, 64px); }
-  :lang(ka) h2 { font-size: clamp(34px, 3.8vw, 54px); }
-  .games { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-  .card {
-    display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line-2);
-    transition: border-color 0.15s ease, transform 0.15s ease;
-  }
-  .card:hover { border-color: var(--red-text); transform: translateY(-2px); }
-  .card.wide { grid-column: span 2; }
-  .art { position: relative; height: 220px; background: #17171a; overflow: hidden; }
-  .games .card:nth-child(-n + 2) .art { height: 260px; }
-  .art img { width: 100%; height: 100%; object-fit: cover; }
-  .badge { position: absolute; top: 18px; left: 18px; background: var(--red); color: #fff; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; padding: 6px 10px; }
-  .card-body { padding: 24px; display: flex; flex-direction: column; gap: 10px; flex-grow: 1; }
-  .meta { font-size: 13px; color: var(--muted); }
-  h3 { font-size: 34px; line-height: 1.05 !important; font-weight: 400 !important; }
-  .card-body p:not(.meta) { color: var(--soft); }
-  .cta { margin-top: auto; padding-top: 8px; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; color: var(--red-text); }
 
-  /* about */
   .about-in { display: flex; flex-wrap: wrap; gap: 56px; padding-top: 104px; padding-bottom: 104px; }
   .about-head { flex: 1 1 380px; min-width: 0; }
   .about-body { flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 20px; font-size: 19px; color: var(--soft); }
 
-  /* contact */
   .contact-in { padding-top: 96px; padding-bottom: 96px; }
   .banner { background: var(--red); color: #fff; padding: 56px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px; }
   .banner > div:first-child { flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
@@ -272,29 +129,13 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   .banner-links { display: flex; flex-wrap: wrap; gap: 12px; }
   .banner-links .btn { padding: 0 24px; font-size: 15px; }
 
-  /* footer */
-  .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 36px; padding-bottom: 36px; font-size: 13px; color: var(--muted); }
-  .foot-brand { display: flex; align-items: center; gap: 10px; }
-  .foot-links { display: flex; flex-wrap: wrap; gap: 24px; }
-  .foot-links a:hover { color: var(--text); }
-
   @media (max-width: 900px) {
-    .wrap { padding: 0 20px; }
-    .navlinks { display: none; }
-    .games { grid-template-columns: minmax(0, 1fr); }
-    .card.wide { grid-column: span 1; }
     .hero-in { padding-top: 56px; padding-bottom: 64px; gap: 40px; }
     .games-in, .about-in { padding-top: 72px; padding-bottom: 72px; }
     .contact-in { padding-top: 56px; padding-bottom: 56px; }
     .banner { padding: 32px 24px; }
-    h1 { font-size: clamp(44px, 13vw, 72px); }
   }
   @media (max-width: 480px) {
-    .logo span { display: none; }
     .areas { grid-template-columns: 1fr; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .card, .btn { transition: none; }
   }
 </style>

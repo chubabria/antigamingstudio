@@ -1,0 +1,98 @@
+---
+import Base from '../layouts/Base.astro';
+import GameCard from './GameCard.astro';
+import { t, origin, games } from '../data.js';
+
+const { lang, slug } = Astro.props;
+const c = t[lang];
+const g = games.find((x) => x.slug === slug);
+const d = g[lang];
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const url = (p) => base + c.prefix + p;
+const path = `/games/${g.slug}/`;
+const others = games.filter((x) => x.slug !== slug).slice(0, 3);
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'VideoGame',
+  name: g.name,
+  description: d.seoDesc,
+  url: origin + c.prefix + path,
+  image: origin + g.img,
+  genre: g.genre,
+  gamePlatform: 'PC',
+  operatingSystem: 'Windows',
+  applicationCategory: 'Game',
+  inLanguage: lang,
+  author: { '@id': origin + '/#org' },
+  publisher: { '@id': origin + '/#org' },
+  sameAs: g.href,
+};
+---
+<Base
+  lang={lang}
+  path={path}
+  title={`${d.seoTitle} | Anti-Gaming Studio`}
+  description={d.seoDesc}
+  image={g.img}
+  jsonld={[schema]}
+  crumbs={[{ name: c.nav.games, path: '/games/' }, { name: g.name, path }]}
+>
+  <section class="line">
+    <div class="wrap page-head">
+      <a class="crumb label" href={url('/games/')}>{c.game.back}</a>
+      <p class="kicker label"><i></i>{d.tag}</p>
+      <h1 class="display">{g.name}</h1>
+      <p class="lead">{d.text}</p>
+      <p><a class="btn primary" href={g.href} target="_blank" rel="noopener">{d.cta ?? c.game.on(g.store)} ↗</a></p>
+    </div>
+  </section>
+
+  <section class="line">
+    <div class="wrap section detail">
+      <div class="detail-main">
+        <img src={base + g.img} alt={`${g.name} — ${d.tag}`} />
+        <div class="prose">{d.long.map((p) => <p>{p}</p>)}</div>
+        <h2 class="display">{d.featuresTitle}</h2>
+        <ul class="features">{d.features.map((f) => <li>{f}</li>)}</ul>
+      </div>
+      <dl class="facts">
+        <div><dt class="label">{c.game.status}</dt><dd>{d.status}</dd></div>
+        <div><dt class="label">{c.game.genre}</dt><dd>{g.genre}</dd></div>
+        <div><dt class="label">{c.game.platform}</dt><dd>Windows PC</dd></div>
+        <div><dt class="label">{c.game.store}</dt><dd><a href={g.href} target="_blank" rel="noopener">{g.store} ↗</a></dd></div>
+        <div><dt class="label">{c.game.developer}</dt><dd><a href={url('/studio/')}>Anti-Gaming Studio</a></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap section">
+      <h2 class="display" style="margin-bottom: 36px">{c.game.other}</h2>
+      <div class="games">
+        {others.map((x) => <GameCard game={{ ...x, wide: false }} lang={lang} />)}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  h1 { font-weight: 400; font-size: clamp(44px, 5.6vw, 80px); }
+  .detail { display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start; }
+  .detail-main { flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 32px; }
+  .detail-main img { width: 100%; height: auto; border: 1px solid var(--line-2); }
+  .detail-main h2 { font-size: clamp(28px, 3vw, 40px); margin-top: 8px; }
+  .features { list-style: none; display: flex; flex-direction: column; gap: 14px; max-width: 760px; color: var(--soft); font-size: 18px; }
+  .features li { padding-left: 22px; position: relative; }
+  .features li::before { content: ''; position: absolute; left: 0; top: 0.6em; width: 8px; height: 8px; background: var(--red); }
+  .facts { flex: 0 1 300px; display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line-2); padding: 8px 24px; }
+  .facts div { padding: 16px 0; border-top: 1px solid var(--line-2); }
+  .facts div:first-child { border-top: 0; }
+  .facts dt { font-size: 12px; letter-spacing: 0.12em; color: var(--muted); margin-bottom: 4px; }
+  .facts dd { font-weight: 600; }
+  .facts a { color: var(--red-text); }
+  .facts a:hover { color: #ff7a7a; }
+  @media (max-width: 900px) {
+    .facts { flex: 1 1 100%; }
+  }
+</style>

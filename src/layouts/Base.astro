@@ -1,0 +1,242 @@
+---
+import '@fontsource/anton';
+import '@fontsource/barlow/400.css';
+import '@fontsource/barlow/600.css';
+import '@fontsource/chakra-petch/600.css';
+import '@fontsource/chakra-petch/700.css';
+import '@fontsource-variable/noto-sans-georgian/wdth.css';
+import { t, origin, steam, links } from '../data.js';
+
+// path: გვერდის მისამართი ენის პრეფიქსის გარეშე, მაგ. '/' ან '/studio/'
+const { lang, path = '/', title, description, image = '/img/logo.jpg', jsonld = [], crumbs = [] } = Astro.props;
+const c = t[lang];
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const url = (p) => base + c.prefix + p;
+const other = lang === 'ka' ? 'en' : 'ka';
+const canonical = origin + c.prefix + path;
+const year = new Date().getFullYear();
+
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': origin + '/#org',
+  name: 'Anti-Gaming Studio',
+  alternateName: ['Anti Gaming Studio', 'ანტი გეიმინგ სტუდია'],
+  url: origin + '/',
+  logo: origin + '/img/logo.jpg',
+  description: t[lang].home.description,
+  areaServed: 'GE',
+  sameAs: links.map((l) => l.href),
+};
+const breadcrumb = crumbs.length && {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [{ name: c.nav.home, path: '/' }, ...crumbs].map((x, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: x.name,
+    item: origin + c.prefix + x.path,
+  })),
+};
+const schemas = [org, breadcrumb, ...jsonld].filter(Boolean);
+---
+<!doctype html>
+<html lang={c.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="ka" href={origin + path} />
+    <link rel="alternate" hreflang="en" href={origin + '/en' + path} />
+    <link rel="alternate" hreflang="x-default" href={origin + path} />
+    <link rel="icon" type="image/png" href={`${base}/favicon.png`} />
+    <link rel="sitemap" href={`${base}/sitemap-index.xml`} />
+    <meta name="theme-color" content="#0a0a0b" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Anti-Gaming Studio" />
+    <meta property="og:locale" content={c.locale} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={origin + image} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {schemas.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap top-in">
+        <a class="logo" href={url('/')} aria-label="Anti-Gaming Studio">
+          <img src={`${base}/img/mark.png`} alt="" width="34" height="34" />
+          <span>ANTI GAMING</span>
+        </a>
+        <nav class="label" aria-label="Main">
+          <div class="navlinks">
+            <a href={url('/games/')}>{c.nav.games}</a>
+            <a href={url('/studio/')}>{c.nav.about}</a>
+            <a href={url('/#contact')}>{c.nav.contact}</a>
+          </div>
+          <a class="lang" href={base + t[other].prefix + path} hreflang={other}>{c.switchLabel}</a>
+          <a class="btn primary small" href={steam} target="_blank" rel="noopener">{c.nav.wishlist}</a>
+        </nav>
+      </div>
+    </header>
+
+    <main><slot /></main>
+
+    <footer>
+      <div class="wrap foot label">
+        <div class="foot-brand">
+          <img src={`${base}/img/mark.png`} alt="" width="22" height="22" />
+          <span>© {year} Anti-Gaming Studio</span>
+        </div>
+        <div class="foot-links">
+          <a href={url('/games/')}>{c.nav.games}</a>
+          <a href={url('/studio/')}>{c.nav.about}</a>
+          {links.map((l) => <a href={l.href} target="_blank" rel="noopener">{l.name}</a>)}
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --bg: #0a0a0b;
+    --panel: #121214;
+    --line: #222226;
+    --line-2: #26262b;
+    --text: #f2f2f0;
+    --soft: #c9c9cd;
+    --muted: #9b9ba1;
+    --nav: #b4b4b9;
+    --red: #e11d2a;
+    --red-dark: #c5121e;
+    --red-text: #ff4d4d;
+    --ka: 'Noto Sans Georgian Variable';
+    --display: 'Anton', var(--ka), sans-serif;
+    --label: 'Chakra Petch', var(--ka), sans-serif;
+    --body: 'Barlow', var(--ka), system-ui, sans-serif;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: var(--body); font-size: 17px; line-height: 1.55;
+  }
+  a { color: inherit; text-decoration: none; }
+  h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
+  img { display: block; max-width: 100%; }
+  section[id] { scroll-margin-top: 76px; }
+
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 32px; }
+  .line { border-bottom: 1px solid var(--line); }
+
+  /* Anton-ს ქართული ასოები არ აქვს: ქართული ტექსტი გადადის შევიწროებულ, მსხვილ Noto-ზე */
+  .display {
+    font-family: var(--display); font-weight: 800; font-stretch: 70%;
+    font-synthesis: none; text-transform: uppercase; line-height: 1;
+  }
+  :lang(ka) .display { line-height: 1.12; }
+  .label { font-family: var(--label); font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 26px;
+    font-family: var(--label); font-size: 16px; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+  .btn.small { min-height: 44px; padding: 0 18px; font-size: 14px; }
+  .btn.primary { background: var(--red); color: #fff; }
+  .btn.primary:hover { background: var(--red-dark); }
+  .btn.ghost { border: 1px solid #4a4a50; color: #d6d6da; }
+  .btn.ghost:hover { border-color: var(--text); color: var(--text); }
+  .btn.dark { background: var(--bg); color: #fff; }
+  .btn.dark:hover { background: #000; }
+  .btn.outline { border: 2px solid #fff; color: #fff; }
+  .btn.outline:hover { background: #fff; color: var(--red); }
+
+  .kicker { color: var(--red-text); font-size: 14px; letter-spacing: 0.14em; display: flex; align-items: center; gap: 12px; }
+  .kicker i { width: 10px; height: 10px; background: var(--red-text); flex: none; }
+  .textlink { color: var(--red-text); font-family: var(--label); font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+  .textlink:hover { color: #ff7a7a; }
+
+  /* header */
+  .top { position: sticky; top: 0; z-index: 10; background: rgba(10, 10, 11, 0.94); border-bottom: 1px solid var(--line); }
+  .top-in { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 76px; }
+  .logo { display: flex; align-items: center; gap: 12px; font-family: 'Anton', sans-serif; font-size: 22px; letter-spacing: 0.06em; line-height: 1; white-space: nowrap; }
+  .top nav { display: flex; align-items: center; gap: 20px; font-size: 14px; }
+  .navlinks { display: flex; gap: 28px; margin-right: 8px; color: var(--nav); }
+  .navlinks a:hover { color: var(--text); }
+  .lang { border: 1px solid #2e2e33; padding: 6px 10px; color: var(--nav); letter-spacing: 0.06em; }
+  .lang:hover { border-color: var(--text); color: var(--text); }
+
+  /* headings */
+  h1 { font-size: clamp(52px, 6.4vw, 92px); line-height: 0.95; letter-spacing: 0.01em; }
+  h1 em { font-style: normal; color: var(--red-text); }
+  :lang(ka) h1.ka-title { font-size: clamp(40px, 5vw, 72px); line-height: 1.1; }
+  h2 { font-size: clamp(40px, 4.4vw, 64px); }
+  :lang(ka) h2 { font-size: clamp(34px, 3.8vw, 54px); }
+  h3 { font-size: 34px; line-height: 1.05; }
+  .lead { max-width: 640px; font-size: 19px; color: var(--soft); }
+
+  /* game cards */
+  .games { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .card {
+    display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line-2);
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+  .card:hover { border-color: var(--red-text); transform: translateY(-2px); }
+  .card.wide { grid-column: span 2; }
+  .art { position: relative; height: 220px; background: #17171a; overflow: hidden; }
+  .card.tall .art { height: 260px; }
+  .art img { width: 100%; height: 100%; object-fit: cover; }
+  .badge { position: absolute; top: 18px; left: 18px; background: var(--red); color: #fff; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; padding: 6px 10px; }
+  .card-body { padding: 24px; display: flex; flex-direction: column; gap: 10px; flex-grow: 1; }
+  .meta { font-size: 13px; color: var(--muted); }
+  .card-body p:not(.meta) { color: var(--soft); }
+  .cta { margin-top: auto; padding-top: 8px; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; color: var(--red-text); }
+
+  /* inner pages */
+  .page-head { padding-top: 72px; padding-bottom: 64px; display: flex; flex-direction: column; gap: 20px; }
+  .crumb { font-size: 13px; color: var(--muted); }
+  .crumb:hover { color: var(--text); }
+  .section { padding-top: 80px; padding-bottom: 88px; }
+  .prose { max-width: 760px; display: flex; flex-direction: column; gap: 18px; font-size: 19px; color: var(--soft); }
+  .rows { display: flex; flex-direction: column; }
+  .row { display: flex; flex-wrap: wrap; gap: 24px 56px; padding: 48px 0; border-top: 1px solid var(--line); }
+  .row:first-child { border-top: 0; padding-top: 0; }
+  .row h2 { flex: 1 1 340px; min-width: 0; font-size: clamp(30px, 3.2vw, 44px); }
+  :lang(ka) .row h2 { font-size: clamp(26px, 2.8vw, 38px); }
+  .row .prose { flex: 1 1 520px; min-width: 0; }
+  .faq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 36px; }
+  .faq div { background: var(--panel); border: 1px solid var(--line-2); padding: 24px; }
+  .faq dt { font-weight: 600; font-size: 19px; margin-bottom: 8px; }
+  .faq dd { color: var(--soft); }
+
+  /* footer */
+  .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 36px; padding-bottom: 36px; font-size: 13px; color: var(--muted); }
+  .foot-brand { display: flex; align-items: center; gap: 10px; }
+  .foot-links { display: flex; flex-wrap: wrap; gap: 12px 24px; }
+  .foot-links a:hover { color: var(--text); }
+
+  @media (max-width: 900px) {
+    .wrap { padding: 0 20px; }
+    .navlinks { display: none; }
+    .games { grid-template-columns: minmax(0, 1fr); }
+    .card.wide { grid-column: span 1; }
+    .faq { grid-template-columns: 1fr; }
+    .page-head { padding-top: 48px; padding-bottom: 44px; }
+    .section { padding-top: 56px; padding-bottom: 64px; }
+    h1 { font-size: clamp(44px, 13vw, 72px); }
+    :lang(ka) h1.ka-title { font-size: clamp(34px, 10vw, 56px); }
+  }
+  @media (max-width: 480px) {
+    .logo span { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .card, .btn { transition: none; }
+  }
+</style>

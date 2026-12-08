@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import GameCard from './GameCard.astro';
+import { t, origin, games } from '../data.js';
+
+const { lang } = Astro.props;
+const c = t[lang];
+
+const list = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  itemListElement: games.map((g, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: g.name,
+    url: `${origin}${c.prefix}/games/${g.slug}/`,
+  })),
+};
+---
+<Base lang={lang} path="/games/" title={c.games.pageTitle} description={c.games.pageDesc} jsonld={[list]} crumbs={[{ name: c.nav.games, path: '/games/' }]}>
+  <section class="line">
+    <div class="wrap page-head">
+      <p class="kicker label"><i></i>{c.games.pageKicker}</p>
+      <h1 class="display ka-title">{c.games.pageHeading}</h1>
+      <p class="lead">{c.games.pageLead}</p>
+    </div>
+  </section>
+  <section>
+    <div class="wrap section">
+      <div class="games">
+        {games.map((g) => <GameCard game={{ ...g, wide: false }} lang={lang} />)}
+      </div>
+    </div>
+  </section>
+</Base>

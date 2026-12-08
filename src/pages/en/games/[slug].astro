@@ -1,0 +1,9 @@
+---
+import Game from '../../../components/Game.astro';
+import { games } from '../../../data.js';
+
+export function getStaticPaths() {
+  return games.map((g) => ({ params: { slug: g.slug } }));
+}
+---
+<Game lang="en" slug={Astro.params.slug} />

@@ -1,0 +1,19 @@
+---
+import { t } from '../data.js';
+
+const { game: g, lang, tall = false } = Astro.props;
+const c = t[lang];
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<a class:list={['card', { wide: g.wide, tall }]} href={`${base}${c.prefix}/games/${g.slug}/`}>
+  <div class="art">
+    <img src={base + g.img} alt={`${g.name} — ${g[lang].tag}`} loading="lazy" />
+    {g[lang].badge && <span class="badge label">{g[lang].badge}</span>}
+  </div>
+  <div class="card-body">
+    <p class="meta label">{g[lang].tag}</p>
+    <h3 class="display">{g.name}</h3>
+    <p>{g[lang].text}</p>
+    <span class="cta label">{c.games.cta}</span>
+  </div>
+</a>

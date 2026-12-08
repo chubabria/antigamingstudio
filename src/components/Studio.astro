@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import { t } from '../data.js';
+
+const { lang } = Astro.props;
+const c = t[lang];
+const s = c.studio;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const url = (p) => base + c.prefix + p;
+
+const faq = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: s.faq.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+<Base lang={lang} path="/studio/" title={s.title} description={s.description} jsonld={[faq]} crumbs={[{ name: c.nav.about, path: '/studio/' }]}>
+  <section class="line">
+    <div class="wrap page-head">
+      <p class="kicker label"><i></i>{s.kicker}</p>
+      <h1 class="display ka-title">{s.heading}</h1>
+      <p class="lead">{s.lead}</p>
+    </div>
+  </section>
+
+  <section class="line">
+    <div class="wrap section rows">
+      {s.sections.map((x) => (
+        <div class="row">
+          <h2 class="display">{x.h}</h2>
+          <div class="prose">{x.p.map((p) => <p>{p}</p>)}</div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap section">
+      <h2 class="display">{s.faqTitle}</h2>
+      <dl class="faq">
+        {s.faq.map((f) => (
+          <div><dt>{f.q}</dt><dd>{f.a}</dd></div>
+        ))}
+      </dl>
+      <p style="margin-top: 40px"><a class="btn primary" href={url('/games/')}>{s.cta}</a></p>
+    </div>
+  </section>
+</Base>
