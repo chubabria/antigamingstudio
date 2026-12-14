@@ -8,10 +8,10 @@ const UA = { 'User-Agent': 'Mozilla/5.0 (antigamingstudio.ge site build)' };
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function get(url, type = 'text') {
-  for (let i = 0; i < 4; i++) {
+  for (let i = 0; i < 6; i++) {
     try {
       const res = await fetch(url, { headers: UA });
-      if (res.status === 429) { await wait(3000 * (i + 1)); continue; }
+      if (res.status === 429) { await wait(5000 * (i + 1)); continue; }
       if (!res.ok) return null;
       return type === 'json' ? await res.json() : await res.text();
     } catch {
@@ -25,9 +25,9 @@ const unescape = (s) => s.replace(/&amp;/g, '&');
 
 async function fromItch(href) {
   const data = await get(href + '/data.json', 'json');
-  await wait(800);
+  await wait(1500);
   const html = await get(href);
-  await wait(800);
+  await wait(1500);
   let shots = [];
   if (html) {
     const list = html.split('class="screenshot_list"')[1]?.split('</div>')[0] ?? '';
@@ -56,6 +56,8 @@ async function load() {
     } catch {}
     out[g.slug] = { cover: m.cover, shots: m.shots, live: Boolean(m.cover || m.shots.length) };
   }
+  const miss = Object.entries(out).filter(([, x]) => !x.live).map(([k]) => k);
+  if (miss.length) console.warn('[media] no live images (local fallback):', miss.join(', '));
   const ok = Object.values(out).filter((x) => x.live).length;
   console.log(`[media] live images for ${ok}/${games.length} games`);
   return out;
