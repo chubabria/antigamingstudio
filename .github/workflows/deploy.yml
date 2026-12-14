@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # ყოველდღე 06:00-ზე (თბილისით) თავიდან აიწყობა, რომ itch.io/Steam-ის ახალი სურათები წამოიღოს.
+  schedule:
+    - cron: '0 2 * * *'
 
 permissions:
   contents: read

@@ -1,6 +1,6 @@
 ---
-// პიქსელური სამკუთხედი-ზოლები.
-const { size = 28, color = '#FF3B3B' } = Astro.props;
-const id = 'tri' + Math.random().toString(36).slice(2, 8);
+// Anti-Gaming-ის ნამდვილი ნიშანი (public/img/mark.png).
+const { size = 28 } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
-<svg width={size} height={Math.round(size * 30 / 34)} viewBox="0 0 34 30" aria-hidden="true" shape-rendering="crispEdges"><defs><clipPath id={id}><polygon points="17,0 34,30 0,30"></polygon></clipPath></defs><g clip-path={`url(#${id})`} fill={color}><rect x="0" y="0" width="34" height="5"></rect><rect x="0" y="8" width="34" height="5"></rect><rect x="0" y="16" width="34" height="5"></rect><rect x="0" y="24" width="34" height="6"></rect></g></svg>
+<img class="mark" src={`${base}/img/mark.png`} width={size} height={size} alt="" />

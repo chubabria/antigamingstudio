@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import GameCard from './GameCard.astro';
 import LevelIcon from './LevelIcon.astro';
+import { media } from '../media.js';
 import { t, ui, caps, origin, games, levelMap } from '../data.js';
 
 const { lang, slug } = Astro.props;
@@ -19,6 +20,9 @@ const isBoss = lv.code === 'BOSS';
 const prev = idx > 0 ? games.find((x) => x.slug === levelMap[idx - 1].slug) : null;
 const next = idx < levelMap.length - 1 ? games.find((x) => x.slug === levelMap[idx + 1].slug) : null;
 const others = levelMap.filter((m) => m.slug !== slug).slice(0, 3).map((m) => games.find((x) => x.slug === m.slug));
+const m = await media(slug);
+const heroImg = isBoss ? m.shots[0] ?? m.cover : m.big;
+const gallery = m.shots.filter((s) => s !== heroImg);
 const cta = isBoss ? 'Wishlist' : d.cta ?? c.game.on(g.store);
 
 const schema = {
@@ -52,7 +56,7 @@ const stats = [
   </div>
 
   <section class="hero wrap">
-    <div class="shot"><img src={base + g.img} alt={`${g.name} — ${d.tag}`} /></div>
+    <div class="shot"><img src={heroImg} alt={`${g.name} — ${d.tag}`} /></div>
     <div class="intro">
       <span class="tile" data-art={lv.art} aria-hidden="true"><LevelIcon art={lv.art} size={72} /></span>
       <h1 class="px">{g.name.toUpperCase()}</h1>
@@ -61,6 +65,12 @@ const stats = [
       <div><a class="btn px t" style="--fs:14px" href={g.href} target="_blank" rel="noopener">▶ {C(cta)}</a></div>
     </div>
   </section>
+
+  {gallery.length > 0 && (
+    <section class="gallery wrap" aria-label="Screenshots">
+      {gallery.map((src, i) => <a href={src} target="_blank" rel="noopener"><img src={src} alt={`${g.name} — screenshot ${i + 1}`} loading="lazy" /></a>)}
+    </section>
+  )}
 
   <section class="detail wrap">
     <div class="main">
@@ -104,6 +114,10 @@ const stats = [
   [data-art='they'] { background: #0C1618; } [data-art='laundry'] { background: #0E1322; } [data-art='boss'] { background: var(--red); }
   h1 { margin: 0; --fs: 32px; line-height: 1.35; color: var(--red); text-shadow: 4px 4px 0 var(--bone); }
   .lead { margin: 0; font-size: 19px; color: var(--soft); }
+  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; padding-bottom: 72px; }
+  .gallery a { display: block; border: 4px solid var(--bone); box-shadow: 6px 6px 0 var(--red); background: #180D0E; transition: transform .08s steps(2), box-shadow .08s steps(2); }
+  .gallery a:hover { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--red); }
+  .gallery img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
   .detail { display: flex; gap: 56px; align-items: flex-start; padding-bottom: 72px; }
   .main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 28px; }
   .prose p { margin: 0 0 16px; max-width: 760px; font-size: 18px; color: var(--soft); }

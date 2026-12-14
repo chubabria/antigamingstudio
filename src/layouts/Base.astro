@@ -58,7 +58,6 @@ const nav = [
     <link rel="alternate" hreflang="ka" href={origin + path} />
     <link rel="alternate" hreflang="en" href={origin + '/en' + path} />
     <link rel="alternate" hreflang="x-default" href={origin + path} />
-    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
     <link rel="icon" type="image/png" href={`${base}/favicon.png`} />
     <link rel="sitemap" href={`${base}/sitemap-index.xml`} />
     <meta name="theme-color" content="#09090B" />
@@ -82,8 +81,8 @@ const nav = [
       </div>
       <header class="top">
         <a class="logo" href={url('/')} aria-label="Anti-Gaming Studio">
-          <Logo size={28} />
-          <span class="px">ANTI GAMING</span>
+          <Logo size={36} />
+          <span class="word">ANTI GAMING</span>
         </a>
         <nav class="nav" aria-label="Main">
           {nav.map((n) => <a class="px t navlink" style="--fs:12px" href={n.href}>{C(n.label)}</a>)}
@@ -125,8 +124,8 @@ const nav = [
     <footer class="foot">
       <div class="foot-row">
         <a class="logo" href={url('/')}>
-          <Logo size={28} />
-          <span class="px" style="font-size:14px">ANTI GAMING</span>
+          <Logo size={36} />
+          <span class="word">ANTI GAMING</span>
         </a>
         <nav class="foot-nav" aria-label="Footer">
           {links.map((l) => <a class="px" href={l.href} target="_blank" rel="noopener">{l.name.toUpperCase()}</a>)}
@@ -222,7 +221,8 @@ const nav = [
   .sticky { position: sticky; top: 0; z-index: 10; background: var(--bg); }
   .hud { height: 56px; padding: 0 var(--pad); border-bottom: 4px solid var(--line-2); display: flex; align-items: center; justify-content: space-between; gap: 16px; --fs: 13px; line-height: 1; white-space: nowrap; }
   .top { height: 72px; padding: 0 var(--pad); display: flex; align-items: center; justify-content: space-between; gap: 24px; border-bottom: 4px solid var(--line-2); }
-  .logo { display: flex; align-items: center; gap: 12px; color: var(--bone); text-decoration: none; --fs: 16px; }
+  .logo { display: flex; align-items: center; gap: 12px; color: var(--bone); text-decoration: none; }
+  .word { font-family: var(--body); font-weight: 700; font-size: 20px; letter-spacing: 0.06em; line-height: 1; }
   .nav { display: flex; align-items: center; gap: 28px; }
   .navlink { color: var(--soft); text-decoration: none; line-height: 1; }
   .navlink:hover { color: var(--red); }
@@ -237,7 +237,7 @@ const nav = [
     .hud { height: 44px; --fs: 12px; }
     .hud-wide { display: none; }
     .top { height: 64px; }
-    .logo { --fs: 12px; }
+    .word { font-size: 17px; }
   }
 
   /* პაუზის მენიუ */

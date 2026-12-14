@@ -1,5 +1,6 @@
 ---
 import { t, ui, caps, levelMap } from '../data.js';
+import { media } from '../media.js';
 
 const { game: g, lang } = Astro.props;
 const c = t[lang];
@@ -8,11 +9,12 @@ const d = g[lang];
 const C = (s) => caps(lang, s);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const lv = levelMap.find((m) => m.slug === g.slug);
+const { cover } = await media(g.slug);
 const code = lv.code === 'BOSS' ? C(u.boss) + ' · STEAM' : `${C(u.level)} ${lv.code}`;
 ---
 <a class="card" href={`${base}${c.prefix}/games/${g.slug}/`}>
   <div class="pic">
-    <img src={base + g.img} alt={`${g.name} — ${d.tag}`} loading="lazy" />
+    <img src={cover} alt={`${g.name} — ${d.tag}`} loading="lazy" />
     {(d.badge || lv.code === 'BOSS') && <span class="px t badge" style="--fs:12px">{C(d.badge || u.soon)}</span>}
   </div>
   <div class="body">
