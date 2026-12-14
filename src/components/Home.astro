@@ -120,7 +120,7 @@ const pct = (x) => ((x / 1440) * 100).toFixed(3) + '%';
     <div class="infos" data-infos>
       {levels.map((l, i) => (
         <div class="panel info" data-info={i} hidden={i !== 0}>
-          <img class="info-pic" src={l.cover} alt={l.name} loading="lazy" />
+          <img class="info-pic" src={l.big ?? l.cover} alt={l.name} loading="lazy" />
           <div class="info-l">
             <span class="px red" style="--fs:12px"><span class="px t" style="--fs:12px">{C(u.level)}</span> {l.code} · <span class="px t" style="--fs:12px">{C(l.tag)}</span></span>
             <span class="px info-name">{l.name.toUpperCase()}</span>
@@ -238,12 +238,37 @@ const pct = (x) => ((x / 1440) * 100).toFixed(3) + '%';
     player.style.top = r.top - m.top - 74 + 'px';
   };
   requestAnimationFrame(() => requestAnimationFrame(() => player.classList.add('ready')));
+  const sticky = document.querySelector<HTMLElement>('.sticky');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  // მობილურზე: ძველი პანელი იკეცება, ახალი იშლება და ეკრანი ზუსტად ბარათზე ჩერდება.
+  const focusRow = (i: number) => {
+    const row = document.querySelector<HTMLElement>(`[data-slot="${i}"]`)?.parentElement;
+    const panel = infos[i];
+    if (!row) return;
+    const top = (sticky?.getBoundingClientRect().bottom ?? 0) + 12;
+    const r = row.getBoundingClientRect();
+    const room = window.innerHeight - top - 12;
+    // თუ ბარათი (დონე + ფოტო + ტექსტი) ეკრანზე ეტევა — ცენტრში, თუ არა — დონე ზემოთ.
+    const extra = Math.max(0, (room - r.height) / 2);
+    window.scrollTo({ top: window.scrollY + r.top - top - extra, behavior: reduce.matches ? 'auto' : 'smooth' });
+    panel.classList.remove('open');
+    void panel.offsetWidth;
+    panel.classList.add('open');
+  };
   const pick = (i: number) => {
-    if (i === sel) return;
+    const mobile = mq.matches;
+    if (i === sel) { if (mobile) focusRow(i); return; }
+    const btn = mobile ? document.querySelector<HTMLElement>(`.mpick[data-pick="${i}"]`) : null;
+    const before = btn?.getBoundingClientRect().top ?? 0;
     sel = i;
     picks.forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.pick) === i)));
     infos.forEach((el) => (el.hidden = Number(el.dataset.info) !== i));
     movePlayer();
+    if (btn) {
+      // ზემოთ დაკეცილი პანელი გვერდს არ უნდა ახტუნებდეს: დაჭერილი დონე ადგილზე რჩება.
+      window.scrollBy({ top: btn.getBoundingClientRect().top - before, behavior: 'instant' as ScrollBehavior });
+      focusRow(i);
+    }
     window.dispatchEvent(new Event('ag:score'));
   };
   picks.forEach((b) => {
@@ -344,10 +369,22 @@ const pct = (x) => ((x / 1440) * 100).toFixed(3) + '%';
     .mboss .mnode .tile { width: 120px; height: 120px; }
     .info-slot .info { margin: 20px 8px 0 0; flex-direction: column; align-items: stretch; gap: 16px; padding: 20px; min-height: 0; }
     .info-slot .info-l { width: auto; }
-    .info-slot .info-pic { width: 100%; }
+    .info-slot .info-pic { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #000; }
+    .mrow { scroll-margin-top: var(--stick, 110px); }
+    .info-slot .info.open { animation: unfold .36s steps(6) both; }
+    .info-slot .info.open > * { animation: rise .4s steps(5) both; }
+    .info-slot .info.open > :nth-child(2) { animation-delay: .06s; }
+    .info-slot .info.open > :nth-child(3) { animation-delay: .12s; }
+    .info-slot .info.open > :nth-child(4) { animation-delay: .18s; }
+    [aria-pressed='true'] .mnode .tile { animation: pop .3s steps(3); }
     .info-slot .info-name { --fs: 14px; }
     .info-slot .info-cta { align-items: stretch; }
   }
+
+  @keyframes unfold { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  @keyframes pop { 50% { transform: scale(1.12); } }
+  @media (prefers-reduced-motion: reduce) { .info-slot .info.open, .info-slot .info.open > *, [aria-pressed='true'] .mnode .tile { animation: none; } }
 
   .boss-sec { background: #120808; }
   .warn { min-height: 60px; padding: 0 12px; background: var(--red); color: var(--bg); display: flex; align-items: center; justify-content: center; gap: 24px; text-align: center; line-height: 1.3; }
