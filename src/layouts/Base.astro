@@ -185,7 +185,7 @@ const nav = [
   }
   @media (max-width: 760px) { :root { --pad: 20px; } }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: 140px; }
+  html { scroll-behavior: smooth; scroll-padding-top: 120px; }
   body { margin: 0; background: var(--bg); color: var(--bone); font-family: var(--body); font-size: 17px; line-height: 1.5; }
   a { color: var(--red); }
   img { max-width: 100%; display: block; }
@@ -219,8 +219,8 @@ const nav = [
 
   /* HUD + header */
   .sticky { position: sticky; top: 0; z-index: 10; background: var(--bg); }
-  .hud { height: 56px; padding: 0 var(--pad); border-bottom: 4px solid var(--line-2); display: flex; align-items: center; justify-content: space-between; gap: 16px; --fs: 13px; line-height: 1; white-space: nowrap; }
-  .top { height: 72px; padding: 0 var(--pad); display: flex; align-items: center; justify-content: space-between; gap: 24px; border-bottom: 4px solid var(--line-2); }
+  .hud { height: 40px; padding: 0 var(--pad); border-bottom: 4px solid var(--line-2); display: flex; align-items: center; justify-content: space-between; gap: 16px; --fs: 12px; line-height: 1; white-space: nowrap; }
+  .top { height: 62px; padding: 0 var(--pad); display: flex; align-items: center; justify-content: space-between; gap: 24px; border-bottom: 4px solid var(--line-2); }
   .logo { display: flex; align-items: center; gap: 12px; color: var(--bone); text-decoration: none; }
   .word { font-family: var(--body); font-weight: 700; font-size: 20px; letter-spacing: 0.06em; line-height: 1; }
   .nav { display: flex; align-items: center; gap: 28px; }
@@ -234,7 +234,7 @@ const nav = [
   @media (max-width: 1100px) {
     .nav { display: none; }
     .pause-btn { display: flex; }
-    .hud { height: 44px; --fs: 12px; }
+    .hud { height: 40px; }
     .hud-wide { display: none; }
     .top { height: 64px; }
     .word { font-size: 17px; }

@@ -72,8 +72,7 @@ const pct = (x) => ((x / 1440) * 100).toFixed(3) + '%';
     </div>
 
     <section class="hero">
-      <Logo size={104} />
-      <h1 class="px">ANTI GAMING</h1>
+      <div class="title"><Logo size={60} /><h1 class="px">ANTI GAMING</h1></div>
       <div class="px t blink select" style="--fs:16px">{C(u.select)}</div>
       <p>{u.intro}</p>
     </section>
@@ -83,7 +82,7 @@ const pct = (x) => ((x / 1440) * 100).toFixed(3) + '%';
       <svg class="mountains" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" shape-rendering="crispEdges"><path d={mountains} fill="#121218"></path></svg>
       <svg class="road" viewBox="0 0 1440 560" preserveAspectRatio="none" aria-hidden="true"><polyline points="170,400 430,250 690,400 950,250 1180,400 1300,143" fill="none" stroke="#3A3A44" stroke-width="6" stroke-dasharray="12 12" vector-effect="non-scaling-stroke"></polyline></svg>
       {levels.map((l, i) => (
-        <button type="button" class:list={['node', l.boss && 'boss']} style={`left:${pct(l.x)};top:${l.boss ? 40 : l.y - 48}px`} data-pick={i} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={`${u.pick} ${l.code}: ${l.name}`}>
+        <button type="button" class:list={['node', l.boss && 'boss']} style={`left:${pct(l.x)};top:${l.boss ? 'calc(25.54% - var(--btile) / 2 - 34px)' : `calc(${((l.y / 560) * 100).toFixed(2)}% - var(--tile) / 2)`}`} data-pick={i} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={`${u.pick} ${l.code}: ${l.name}`}>
           {l.boss && <span class="px t soon" style="--fs:12px">{C(u.soon)}</span>}
           <span class="tile" data-art={l.art}><img src={l.cover} alt="" loading="lazy" /></span>
           <span class:list={['px code', l.boss && 't']} style="--fs:12px">{l.boss ? C(u.boss) + ' · STEAM' : l.code}</span>
@@ -278,24 +277,26 @@ const pct = (x) => ((x / 1440) * 100).toFixed(3) + '%';
   .c2 span:nth-child(3) { left: 0; top: 32px; width: 160px; height: 16px; background: #1A1A21; }
   @keyframes drift { from { transform: translateX(0); } to { transform: translateX(320px); } }
 
-  .hero { position: relative; padding: 48px var(--pad) 0; display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; }
-  .hero :global(.mark) { margin-bottom: 8px; }
-  .hero h1 { margin: 0; --fs: 64px; line-height: 1; color: var(--red); text-shadow: 6px 6px 0 var(--bone); }
-  .select { padding-top: 10px; line-height: 1; }
-  .hero p { margin: 0; font-size: 18px; color: var(--dim); }
+  .hero { position: relative; padding: 28px var(--pad) 0; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
+  .title { display: flex; align-items: center; gap: clamp(12px, 1.6vw, 24px); }
+  .title :global(.mark) { width: clamp(40px, min(4.2vw, 7vh), 64px); height: auto; }
+  .hero h1 { margin: 0; --fs: clamp(30px, min(4.4vw, 7.5vh), 64px); line-height: 1; color: var(--red); text-shadow: 5px 5px 0 var(--bone); }
+  .select { padding-top: 4px; line-height: 1; }
+  .hero p { margin: 0; font-size: 17px; color: var(--dim); }
 
-  .map { position: relative; width: 100%; max-width: 1440px; height: 560px; margin: 0 auto; }
+  /* რუკა ეკრანის სიმაღლეს ერგება, რომ ლეპტოპზეც პირველივე ეკრანზე ჩანდეს */
+  .map { --mh: clamp(340px, calc(100vh - 330px), 560px); --tile: clamp(60px, calc(var(--mh) * 0.2), 96px); --btile: calc(var(--tile) * 1.45); position: relative; width: 100%; max-width: 1440px; height: var(--mh); margin: 0 auto; }
   .mountains { position: absolute; left: 0; bottom: 0; width: 100%; height: 120px; }
   .road { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .node { position: absolute; width: 140px; margin-left: -70px; padding: 0; background: none; border: 0; cursor: pointer; color: var(--bone); font: inherit; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; transition: transform .1s steps(2); }
+  .node { position: absolute; width: 140px; margin-left: -70px; padding: 0; background: none; border: 0; cursor: pointer; color: var(--bone); font: inherit; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; transition: transform .1s steps(2); }
   .node:hover { transform: translateY(-6px); }
   .node.boss { width: 200px; margin-left: -100px; }
-  .tile { width: 96px; height: 96px; border: 4px solid var(--bone); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .tile { width: var(--tile, 96px); height: var(--tile, 96px); border: 4px solid var(--bone); display: flex; align-items: center; justify-content: center; overflow: hidden; }
   .tile img { width: 100%; height: 100%; object-fit: cover; }
   .info-pic { width: 220px; aspect-ratio: 16 / 10; object-fit: cover; border: 4px solid var(--bone); flex-shrink: 0; }
   .shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 28px; }
   .shots img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: 4px solid var(--bone); }
-  .node.boss .tile { width: 140px; height: 140px; }
+  .node.boss .tile { width: var(--btile); height: var(--btile); }
   [data-art='scrap'] { background: #1A1710; } [data-art='hellven'] { background: #18111A; } [data-art='sunrise'] { background: #1C150C; }
   [data-art='they'] { background: #0C1618; } [data-art='laundry'] { background: #0E1322; } [data-art='boss'] { background: var(--red); border-color: var(--bg); }
   [aria-pressed='true'] .tile { border-color: var(--red); box-shadow: 6px 6px 0 var(--red); }
@@ -324,7 +325,8 @@ const pct = (x) => ((x / 1440) * 100).toFixed(3) + '%';
   .mlist { display: none; }
   @media (max-width: 1100px) {
     .map, .infos { display: none; }
-    .hero h1 { --fs: 28px; line-height: 1.2; text-shadow: 4px 4px 0 var(--bone); }
+    .hero h1 { --fs: 26px; line-height: 1.2; text-shadow: 3px 3px 0 var(--bone); }
+    .title :global(.mark) { width: 36px; }
     .select { --fs: 12px !important; }
     .hero p { font-size: 16px; }
     .stage { padding-bottom: 64px; }
