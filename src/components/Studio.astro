@@ -1,10 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
-import { t } from '../data.js';
+import { t, ui, caps } from '../data.js';
 
 const { lang } = Astro.props;
 const c = t[lang];
+const u = ui[lang];
 const s = c.studio;
+const C = (x) => caps(lang, x);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const url = (p) => base + c.prefix + p;
 
@@ -19,34 +21,52 @@ const faq = {
 };
 ---
 <Base lang={lang} path="/studio/" title={s.title} description={s.description} jsonld={[faq]} crumbs={[{ name: c.nav.about, path: '/studio/' }]}>
-  <section class="line">
-    <div class="wrap page-head">
-      <p class="kicker label"><i></i>{s.kicker}</p>
-      <h1 class="display ka-title">{s.heading}</h1>
-      <p class="lead">{s.lead}</p>
-    </div>
-  </section>
+  <header class="page-head">
+    <span class="px t kicker">{C(s.kicker)}</span>
+    <h1 class="px t">{C(s.heading)}</h1>
+    <p>{s.lead}</p>
+  </header>
 
-  <section class="line">
-    <div class="wrap section rows">
-      {s.sections.map((x) => (
-        <div class="row">
-          <h2 class="display">{x.h}</h2>
-          <div class="prose">{x.p.map((p) => <p>{p}</p>)}</div>
-        </div>
+  <div class="wrap body">
+    {s.sections.map((sec, i) => (
+      <section class="sec">
+        <span class="px gold" style="--fs:12px">STAGE {String(i + 1).padStart(2, '0')}</span>
+        <h2 class="px t" style="--fs:20px">{C(sec.h)}</h2>
+        {sec.p.map((p) => <p>{p}</p>)}
+      </section>
+    ))}
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title" class="px t section-title" style="--fs:28px">{C(s.faqTitle)}</h2>
+      {s.faq.map((f) => (
+        <details class="panel q">
+          <summary><span class="px red" style="--fs:12px" aria-hidden="true">?</span><span class="qt">{f.q}</span></summary>
+          <p>{f.a}</p>
+        </details>
       ))}
-    </div>
-  </section>
+    </section>
 
-  <section>
-    <div class="wrap section">
-      <h2 class="display">{s.faqTitle}</h2>
-      <dl class="faq">
-        {s.faq.map((f) => (
-          <div><dt>{f.q}</dt><dd>{f.a}</dd></div>
-        ))}
-      </dl>
-      <p style="margin-top: 40px"><a class="btn primary" href={url('/games/')}>{s.cta}</a></p>
-    </div>
-  </section>
+    <div><a class="btn px t" style="--fs:14px" href={url('/games/')}>▶ {C(s.cta)}</a></div>
+  </div>
 </Base>
+
+<style>
+  .body { display: flex; flex-direction: column; gap: 56px; padding-bottom: 112px; max-width: 1000px; margin-left: 0; }
+  @media (min-width: 1440px) { .body { margin-left: calc((100vw - 1440px) / 2); } }
+  .sec { display: flex; flex-direction: column; gap: 16px; padding-top: 40px; border-top: 4px solid var(--line-2); }
+  .sec h2 { margin: 0; line-height: 1.35; }
+  .sec p { margin: 0; font-size: 18px; color: var(--soft); max-width: 820px; }
+  .faq { display: flex; flex-direction: column; gap: 20px; }
+  .faq h2 { margin: 0 0 12px; }
+  .q { box-shadow: 6px 6px 0 var(--red); }
+  summary { list-style: none; cursor: pointer; display: flex; gap: 16px; align-items: center; padding: 20px 24px; }
+  summary::-webkit-details-marker { display: none; }
+  .qt { font-weight: 700; font-size: 18px; }
+  .q[open] summary .px { color: var(--teal); }
+  .q p { margin: 0; padding: 0 24px 24px 52px; color: var(--soft); }
+  @media (max-width: 760px) {
+    .body { gap: 40px; padding-bottom: 64px; }
+    .sec p, .qt { font-size: 16px; }
+    .q p { padding-left: 24px; }
+  }
+</style>

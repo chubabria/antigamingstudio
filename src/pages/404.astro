@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import { ui, caps } from '../data.js';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const ka = ui.ka, en = ui.en;
+---
+<Base lang="ka" path="/404/" title="404 — Game over | Anti-Gaming Studio" description={ka.lost}>
+  <section class="over">
+    <span class="px red" style="--fs:16px">ERROR 404</span>
+    <h1 class="px t">{caps('ka', ka.gameOver)}</h1>
+    <p class="px blink en">GAME OVER</p>
+    <p>{ka.lost}<br /><span class="muted">{en.lost}</span></p>
+    <div class="px count" aria-hidden="true" data-count>9</div>
+    <div class="cta">
+      <a class="btn px t" style="--fs:14px" href={base + '/'}>▶ {caps('ka', ka.home)}</a>
+      <a class="btn px outline" style="--fs:14px" href={base + '/en/'}>{caps('en', en.home)}</a>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const el = document.querySelector('[data-count]')!;
+  const home = document.querySelector<HTMLAnchorElement>('.cta a')!;
+  let n = 9;
+  const id = setInterval(() => { n -= 1; el.textContent = String(n); if (n <= 0) { clearInterval(id); location.href = home.href; } }, 1000);
+</script>
+
+<style>
+  .over { min-height: 70vh; padding: 96px var(--pad); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; text-align: center; }
+  h1 { margin: 0; --fs: 56px; color: var(--red); text-shadow: 6px 6px 0 var(--bone); line-height: 1.1; }
+  .en { margin: 0; --fs: 16px; }
+  p { margin: 0; font-size: 18px; color: var(--soft); }
+  .count { --fs: 72px; color: var(--bone); text-shadow: 6px 6px 0 var(--red); line-height: 1; }
+  .cta { display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; }
+  @media (max-width: 760px) { h1 { --fs: 32px; } .cta { flex-direction: column; width: 100%; } }
+</style>

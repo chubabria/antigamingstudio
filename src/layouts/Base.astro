@@ -1,20 +1,21 @@
 ---
-import '@fontsource/anton';
-import '@fontsource/barlow/400.css';
-import '@fontsource/barlow/600.css';
-import '@fontsource/chakra-petch/600.css';
-import '@fontsource/chakra-petch/700.css';
+import '@fontsource/press-start-2p';
+import '@fontsource-variable/space-grotesk';
 import '@fontsource-variable/noto-sans-georgian/wdth.css';
-import { t, origin, steam, links } from '../data.js';
+import Logo from '../components/Logo.astro';
+import { t, ui, caps, origin, steam, itch, links } from '../data.js';
 
 // path: გვერდის მისამართი ენის პრეფიქსის გარეშე, მაგ. '/' ან '/studio/'
 const { lang, path = '/', title, description, image = '/img/logo.jpg', jsonld = [], crumbs = [] } = Astro.props;
 const c = t[lang];
+const u = ui[lang];
+const C = (s) => caps(lang, s);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const url = (p) => base + c.prefix + p;
-const other = lang === 'ka' ? 'en' : 'ka';
 const canonical = origin + c.prefix + path;
 const year = new Date().getFullYear();
+const kaHref = base + path;
+const enHref = base + '/en' + path;
 
 const org = {
   '@context': 'https://schema.org',
@@ -39,6 +40,12 @@ const breadcrumb = crumbs.length && {
   })),
 };
 const schemas = [org, breadcrumb, ...jsonld].filter(Boolean);
+const nav = [
+  { href: url('/#levels'), label: u.nav.levels },
+  { href: url('/games/'), label: u.nav.games },
+  { href: url('/studio/'), label: u.nav.studio },
+  { href: url('/#contact'), label: u.nav.contact },
+];
 ---
 <!doctype html>
 <html lang={c.htmlLang}>
@@ -51,9 +58,10 @@ const schemas = [org, breadcrumb, ...jsonld].filter(Boolean);
     <link rel="alternate" hreflang="ka" href={origin + path} />
     <link rel="alternate" hreflang="en" href={origin + '/en' + path} />
     <link rel="alternate" hreflang="x-default" href={origin + path} />
+    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
     <link rel="icon" type="image/png" href={`${base}/favicon.png`} />
     <link rel="sitemap" href={`${base}/sitemap-index.xml`} />
-    <meta name="theme-color" content="#0a0a0b" />
+    <meta name="theme-color" content="#09090B" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Anti-Gaming Studio" />
     <meta property="og:locale" content={c.locale} />
@@ -65,178 +73,201 @@ const schemas = [org, breadcrumb, ...jsonld].filter(Boolean);
     {schemas.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
   </head>
   <body>
-    <header class="top">
-      <div class="wrap top-in">
-        <a class="logo" href={url('/')} aria-label="Anti-Gaming Studio">
-          <img src={`${base}/img/mark.png`} alt="" width="34" height="34" />
-          <span>ANTI GAMING</span>
-        </a>
-        <nav class="label" aria-label="Main">
-          <div class="navlinks">
-            <a href={url('/games/')}>{c.nav.games}</a>
-            <a href={url('/studio/')}>{c.nav.about}</a>
-            <a href={url('/#contact')}>{c.nav.contact}</a>
-          </div>
-          <a class="lang" href={base + t[other].prefix + path} hreflang={other}>{c.switchLabel}</a>
-          <a class="btn primary small" href={steam} target="_blank" rel="noopener">{c.nav.wishlist}</a>
-        </nav>
+    <div class="sticky">
+      <div class="hud px" aria-hidden="true">
+        <span>1UP <span class="gold" data-score>000000</span></span>
+        <span class="hud-wide"><span class="red">HI-SCORE</span> ANTI GAMING</span>
+        <span class="hud-wide">WORLD GE-1</span>
+        <span class="red">♥ ♥ ♥</span>
       </div>
-    </header>
+      <header class="top">
+        <a class="logo" href={url('/')} aria-label="Anti-Gaming Studio">
+          <Logo size={28} />
+          <span class="px">ANTI GAMING</span>
+        </a>
+        <nav class="nav" aria-label="Main">
+          {nav.map((n) => <a class="px t navlink" style="--fs:12px" href={n.href}>{C(n.label)}</a>)}
+          <div class="lang" role="group" aria-label={u.language}>
+            <a class="px" href={enHref} hreflang="en" aria-current={lang === 'en' ? 'true' : undefined}>EN</a>
+            <a class="px" href={kaHref} hreflang="ka" aria-current={lang === 'ka' ? 'true' : undefined}>KA</a>
+          </div>
+          <a class="btn px small" href={steam} target="_blank" rel="noopener">WISHLIST</a>
+        </nav>
+        <button class="pause-btn" type="button" aria-label={u.pause} aria-expanded="false" aria-controls="pause" data-open-pause>
+          <span></span><span></span>
+        </button>
+      </header>
+    </div>
+
+    <div class="pause" id="pause" role="dialog" aria-modal="true" aria-labelledby="pause-title" hidden>
+      <div class="pause-top">
+        <span class="px muted">SCORE <span class="gold" data-score>000000</span></span>
+        <button class="pause-x px" type="button" aria-label={u.close} data-close-pause>✕</button>
+      </div>
+      <h2 id="pause-title" class="px t blink pause-h" style="--fs:32px">{C(u.paused)}</h2>
+      <nav class="pause-nav" aria-label={u.pause}>
+        <button class="px t red" style="--fs:16px" type="button" data-close-pause>▶ {C(u.resume)}</button>
+        {nav.map((n) => <a class="px t" style="--fs:16px" href={n.href} data-close-pause>{C(n.label)}</a>)}
+      </nav>
+      <div class="pause-lang">
+        <span class="px t muted" style="--fs:12px">{C(u.language)}</span>
+        <div class="lang" role="group" aria-label={u.language}>
+          <a class="px" href={enHref} hreflang="en" aria-current={lang === 'en' ? 'true' : undefined}>EN</a>
+          <a class="px" href={kaHref} hreflang="ka" aria-current={lang === 'ka' ? 'true' : undefined}>KA</a>
+        </div>
+      </div>
+      <a class="btn px t block" style="--fs:13px" href={steam} target="_blank" rel="noopener">▶ {C(u.wishSteam)}</a>
+      <p class="pause-note">{u.lives}</p>
+    </div>
 
     <main><slot /></main>
 
-    <footer>
-      <div class="wrap foot label">
-        <div class="foot-brand">
-          <img src={`${base}/img/mark.png`} alt="" width="22" height="22" />
-          <span>© {year} Anti-Gaming Studio</span>
-        </div>
-        <div class="foot-links">
-          <a href={url('/games/')}>{c.nav.games}</a>
-          <a href={url('/studio/')}>{c.nav.about}</a>
-          {links.map((l) => <a href={l.href} target="_blank" rel="noopener">{l.name}</a>)}
-        </div>
+    <footer class="foot">
+      <div class="foot-row">
+        <a class="logo" href={url('/')}>
+          <Logo size={28} />
+          <span class="px" style="font-size:14px">ANTI GAMING</span>
+        </a>
+        <nav class="foot-nav" aria-label="Footer">
+          {links.map((l) => <a class="px" href={l.href} target="_blank" rel="noopener">{l.name.toUpperCase()}</a>)}
+          <a class="px t gold" style="--fs:12px" href={url('/games/')}>{C(u.nav.games)}</a>
+          <a class="px t gold" style="--fs:12px" href={url('/studio/')}>{C(u.nav.studio)}</a>
+        </nav>
+      </div>
+      <div class="foot-row foot-bottom">
+        <span class="px">© {year} ANTI-GAMING STUDIO</span>
+        <span class="px t blink bone" style="--fs:12px">{C(u.thanks)}</span>
       </div>
     </footer>
+
+    <script>
+      // ქულა: ყოველი ახალი დონის არჩევა +100.
+      const KEY = 'ag-score';
+      const show = (n: number) => document.querySelectorAll('[data-score]').forEach((el) => (el.textContent = String(n).padStart(6, '0')));
+      let score = Number(sessionStorage.getItem(KEY) || 0);
+      show(score);
+      window.addEventListener('ag:score', () => { score += 100; sessionStorage.setItem(KEY, String(score)); show(score); });
+
+      // პაუზის მენიუ მობილურზე.
+      const pause = document.getElementById('pause')!;
+      const opener = document.querySelector<HTMLButtonElement>('[data-open-pause]')!;
+      const setPause = (open: boolean) => {
+        pause.hidden = !open;
+        opener.setAttribute('aria-expanded', String(open));
+        document.body.style.overflow = open ? 'hidden' : '';
+        if (open) pause.querySelector<HTMLElement>('[data-close-pause]')?.focus(); else opener.focus();
+      };
+      opener.addEventListener('click', () => setPause(true));
+      pause.querySelectorAll('[data-close-pause]').forEach((el) => el.addEventListener('click', () => setPause(false)));
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !pause.hidden) setPause(false); });
+    </script>
   </body>
 </html>
 
 <style is:global>
   :root {
-    --bg: #0a0a0b;
-    --panel: #121214;
-    --line: #222226;
-    --line-2: #26262b;
-    --text: #f2f2f0;
-    --soft: #c9c9cd;
-    --muted: #9b9ba1;
-    --nav: #b4b4b9;
-    --red: #e11d2a;
-    --red-dark: #c5121e;
-    --red-text: #ff4d4d;
-    --ka: 'Noto Sans Georgian Variable';
-    --display: 'Anton', var(--ka), sans-serif;
-    --label: 'Chakra Petch', var(--ka), sans-serif;
-    --body: 'Barlow', var(--ka), system-ui, sans-serif;
+    --bg: #09090B;
+    --panel: #0F0F13;
+    --bone: #F4F4F6;
+    --red: #FF3B3B;
+    --gold: #F2B544;
+    --teal: #5EEAD4;
+    --blue: #7AA7FF;
+    --muted: #9A9AA6;
+    --soft: #C9C9D1;
+    --dim: #B8B8C2;
+    --line: #3A3A44;
+    --line-2: #1E1E25;
+    --pad: 48px;
+    --px: 'Press Start 2P', monospace;
+    --ka: 'Noto Sans Georgian Variable', sans-serif;
+    --body: 'Space Grotesk Variable', 'Noto Sans Georgian Variable', system-ui, sans-serif;
     color-scheme: dark;
   }
+  @media (max-width: 760px) { :root { --pad: 20px; } }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0; background: var(--bg); color: var(--text);
-    font-family: var(--body); font-size: 17px; line-height: 1.55;
+  html { scroll-behavior: smooth; scroll-padding-top: 140px; }
+  body { margin: 0; background: var(--bg); color: var(--bone); font-family: var(--body); font-size: 17px; line-height: 1.5; }
+  a { color: var(--red); }
+  img { max-width: 100%; display: block; }
+  :focus-visible { outline: 4px solid var(--teal); outline-offset: 4px; }
+
+  /* პიქსელური შრიფტი; ქართულ ტექსტზე (.t) — Noto Sans Georgian, ვიწრო, მთავრულით */
+  .px { font-family: var(--px); font-weight: 400; font-size: var(--fs, 12px); line-height: 1.25; }
+  html[lang='ka'] .px.t { font-family: var(--ka); font-weight: 900; font-stretch: 62.5%; font-size: calc(var(--fs, 12px) * 1.3); letter-spacing: 0.01em; }
+  .red { color: var(--red); } .gold { color: var(--gold); } .muted { color: var(--muted); } .bone { color: var(--bone); }
+
+  .blink { animation: blink 1s steps(1) infinite; }
+  .twinkle { animation: blink 2.4s steps(1) infinite; }
+  .bob { animation: bob 0.9s steps(2) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  @keyframes bob { 50% { transform: translateY(-8px); } }
+  @media (prefers-reduced-motion: reduce) {
+    .blink, .twinkle, .bob, .cloud { animation: none !important; }
+    html { scroll-behavior: auto; }
   }
-  a { color: inherit; text-decoration: none; }
-  h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
-  img { display: block; max-width: 100%; }
-  section[id] { scroll-margin-top: 76px; }
 
-  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 32px; }
-  .line { border-bottom: 1px solid var(--line); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 56px; padding: 0 24px; background: var(--red); color: var(--bg); text-decoration: none; box-shadow: 5px 5px 0 var(--bone); --fs: 14px; transition: transform .08s steps(2), box-shadow .08s steps(2); }
+  .btn:hover { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--bone); }
+  .btn.small { min-height: 44px; padding: 0 16px; box-shadow: 4px 4px 0 var(--bone); --fs: 12px; }
+  .btn.dark { background: var(--bg); color: var(--bone); }
+  .btn.ghost { background: transparent; color: var(--bg); border: 4px solid var(--bg); box-shadow: 5px 5px 0 var(--bg); }
+  .btn.outline { background: transparent; color: var(--bone); border: 4px solid var(--bone); box-shadow: 5px 5px 0 var(--red); }
+  .btn.block { display: flex; width: 100%; }
 
-  /* Anton-ს ქართული ასოები არ აქვს: ქართული ტექსტი გადადის შევიწროებულ, მსხვილ Noto-ზე */
-  .display {
-    font-family: var(--display); font-weight: 800; font-stretch: 70%;
-    font-synthesis: none; text-transform: uppercase; line-height: 1;
+  .wrap { max-width: 1440px; margin: 0 auto; padding-left: var(--pad); padding-right: var(--pad); }
+  .section-title { margin: 0; color: var(--red); text-shadow: 4px 4px 0 var(--bone); }
+
+  /* HUD + header */
+  .sticky { position: sticky; top: 0; z-index: 10; background: var(--bg); }
+  .hud { height: 56px; padding: 0 var(--pad); border-bottom: 4px solid var(--line-2); display: flex; align-items: center; justify-content: space-between; gap: 16px; --fs: 13px; line-height: 1; white-space: nowrap; }
+  .top { height: 72px; padding: 0 var(--pad); display: flex; align-items: center; justify-content: space-between; gap: 24px; border-bottom: 4px solid var(--line-2); }
+  .logo { display: flex; align-items: center; gap: 12px; color: var(--bone); text-decoration: none; --fs: 16px; }
+  .nav { display: flex; align-items: center; gap: 28px; }
+  .navlink { color: var(--soft); text-decoration: none; line-height: 1; }
+  .navlink:hover { color: var(--red); }
+  .lang { display: flex; border: 4px solid var(--line); }
+  .lang a { min-height: 36px; min-width: 40px; padding: 0 10px; display: flex; align-items: center; justify-content: center; color: var(--soft); text-decoration: none; line-height: 1; }
+  .lang a[aria-current] { background: var(--bone); color: var(--bg); }
+  .pause-btn { display: none; width: 48px; height: 48px; border: 4px solid var(--bone); background: var(--bg); box-shadow: 4px 4px 0 var(--red); align-items: center; justify-content: center; gap: 6px; cursor: pointer; padding: 0; }
+  .pause-btn span { width: 6px; height: 18px; background: var(--bone); }
+  @media (max-width: 1100px) {
+    .nav { display: none; }
+    .pause-btn { display: flex; }
+    .hud { height: 44px; --fs: 12px; }
+    .hud-wide { display: none; }
+    .top { height: 64px; }
+    .logo { --fs: 12px; }
   }
-  :lang(ka) .display { line-height: 1.12; }
-  .label { font-family: var(--label); font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; }
 
-  .btn {
-    display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 26px;
-    font-family: var(--label); font-size: 16px; font-weight: 700; letter-spacing: 0.08em;
-    text-transform: uppercase; transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-  }
-  .btn.small { min-height: 44px; padding: 0 18px; font-size: 14px; }
-  .btn.primary { background: var(--red); color: #fff; }
-  .btn.primary:hover { background: var(--red-dark); }
-  .btn.ghost { border: 1px solid #4a4a50; color: #d6d6da; }
-  .btn.ghost:hover { border-color: var(--text); color: var(--text); }
-  .btn.dark { background: var(--bg); color: #fff; }
-  .btn.dark:hover { background: #000; }
-  .btn.outline { border: 2px solid #fff; color: #fff; }
-  .btn.outline:hover { background: #fff; color: var(--red); }
-
-  .kicker { color: var(--red-text); font-size: 14px; letter-spacing: 0.14em; display: flex; align-items: center; gap: 12px; }
-  .kicker i { width: 10px; height: 10px; background: var(--red-text); flex: none; }
-  .textlink { color: var(--red-text); font-family: var(--label); font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
-  .textlink:hover { color: #ff7a7a; }
-
-  /* header */
-  .top { position: sticky; top: 0; z-index: 10; background: rgba(10, 10, 11, 0.94); border-bottom: 1px solid var(--line); }
-  .top-in { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 76px; }
-  .logo { display: flex; align-items: center; gap: 12px; font-family: 'Anton', sans-serif; font-size: 22px; letter-spacing: 0.06em; line-height: 1; white-space: nowrap; }
-  .top nav { display: flex; align-items: center; gap: 20px; font-size: 14px; }
-  .navlinks { display: flex; gap: 28px; margin-right: 8px; color: var(--nav); }
-  .navlinks a:hover { color: var(--text); }
-  .lang { border: 1px solid #2e2e33; padding: 6px 10px; color: var(--nav); letter-spacing: 0.06em; }
-  .lang:hover { border-color: var(--text); color: var(--text); }
-
-  /* headings */
-  h1 { font-size: clamp(52px, 6.4vw, 92px); line-height: 0.95; letter-spacing: 0.01em; }
-  h1 em { font-style: normal; color: var(--red-text); }
-  :lang(ka) h1.ka-title { font-size: clamp(40px, 5vw, 72px); line-height: 1.1; }
-  h2 { font-size: clamp(40px, 4.4vw, 64px); }
-  :lang(ka) h2 { font-size: clamp(34px, 3.8vw, 54px); }
-  h3 { font-size: 34px; line-height: 1.05; }
-  .lead { max-width: 640px; font-size: 19px; color: var(--soft); }
-
-  /* game cards */
-  .games { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-  .card {
-    display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line-2);
-    transition: border-color 0.15s ease, transform 0.15s ease;
-  }
-  .card:hover { border-color: var(--red-text); transform: translateY(-2px); }
-  .card.wide { grid-column: span 2; }
-  .art { position: relative; height: 220px; background: #17171a; overflow: hidden; }
-  .card.tall .art { height: 260px; }
-  .art img { width: 100%; height: 100%; object-fit: cover; }
-  .badge { position: absolute; top: 18px; left: 18px; background: var(--red); color: #fff; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; padding: 6px 10px; }
-  .card-body { padding: 24px; display: flex; flex-direction: column; gap: 10px; flex-grow: 1; }
-  .meta { font-size: 13px; color: var(--muted); }
-  .card-body p:not(.meta) { color: var(--soft); }
-  .cta { margin-top: auto; padding-top: 8px; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; color: var(--red-text); }
-
-  /* inner pages */
-  .page-head { padding-top: 72px; padding-bottom: 64px; display: flex; flex-direction: column; gap: 20px; }
-  .crumb { font-size: 13px; color: var(--muted); }
-  .crumb:hover { color: var(--text); }
-  .section { padding-top: 80px; padding-bottom: 88px; }
-  .prose { max-width: 760px; display: flex; flex-direction: column; gap: 18px; font-size: 19px; color: var(--soft); }
-  .rows { display: flex; flex-direction: column; }
-  .row { display: flex; flex-wrap: wrap; gap: 24px 56px; padding: 48px 0; border-top: 1px solid var(--line); }
-  .row:first-child { border-top: 0; padding-top: 0; }
-  .row h2 { flex: 1 1 340px; min-width: 0; font-size: clamp(30px, 3.2vw, 44px); }
-  :lang(ka) .row h2 { font-size: clamp(26px, 2.8vw, 38px); }
-  .row .prose { flex: 1 1 520px; min-width: 0; }
-  .faq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 36px; }
-  .faq div { background: var(--panel); border: 1px solid var(--line-2); padding: 24px; }
-  .faq dt { font-weight: 600; font-size: 19px; margin-bottom: 8px; }
-  .faq dd { color: var(--soft); }
+  /* პაუზის მენიუ */
+  .pause { position: fixed; inset: 0; z-index: 30; background: rgba(9, 9, 11, 0.97); padding: 20px; overflow-y: auto; display: flex; flex-direction: column; max-width: 560px; margin: 0 auto; }
+  .pause[hidden] { display: none; }
+  .pause-top { display: flex; align-items: center; justify-content: space-between; }
+  .pause-x { width: 48px; height: 48px; border: 4px solid var(--bone); background: var(--bg); color: var(--bone); cursor: pointer; --fs: 16px; padding: 0; }
+  .pause-h { margin: 48px 0 32px; color: var(--red); text-shadow: 4px 4px 0 var(--bone); text-align: center; }
+  .pause-nav { display: flex; flex-direction: column; border-top: 4px solid var(--line-2); }
+  .pause-nav > * { min-height: 64px; display: flex; align-items: center; padding: 0 8px; border: 0; border-bottom: 4px solid var(--line-2); background: none; color: var(--bone); text-decoration: none; text-align: left; cursor: pointer; }
+  .pause-nav > .red { color: var(--red); }
+  .pause-lang { margin: 28px 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .pause-lang .lang a { min-height: 44px; min-width: 56px; }
+  .pause-note { margin: 24px 0 0; font-size: 14px; color: var(--muted); text-align: center; }
 
   /* footer */
-  .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 36px; padding-bottom: 36px; font-size: 13px; color: var(--muted); }
-  .foot-brand { display: flex; align-items: center; gap: 10px; }
-  .foot-links { display: flex; flex-wrap: wrap; gap: 12px 24px; }
-  .foot-links a:hover { color: var(--text); }
+  .foot { padding: 48px var(--pad); border-top: 4px solid var(--line-2); color: var(--muted); display: flex; flex-direction: column; gap: 28px; --fs: 12px; }
+  .foot-row { display: flex; align-items: center; justify-content: space-between; gap: 18px 28px; flex-wrap: wrap; }
+  .foot-nav { display: flex; flex-wrap: wrap; gap: 4px 24px; }
+  .foot-nav a { color: var(--soft); text-decoration: none; padding: 14px 0; line-height: 1; }
+  .foot-nav a.gold { color: var(--gold); }
+  .foot-nav a:hover { color: var(--red); }
+  .foot-bottom { padding-top: 24px; border-top: 4px dotted var(--line-2); }
+  @media (max-width: 760px) { .foot-row { flex-direction: column; text-align: center; } .foot-nav { justify-content: center; } }
 
-  @media (max-width: 900px) {
-    .wrap { padding: 0 20px; }
-    .navlinks { display: none; }
-    .games { grid-template-columns: minmax(0, 1fr); }
-    .card.wide { grid-column: span 1; }
-    .faq { grid-template-columns: 1fr; }
-    .page-head { padding-top: 48px; padding-bottom: 44px; }
-    .section { padding-top: 56px; padding-bottom: 64px; }
-    h1 { font-size: clamp(44px, 13vw, 72px); }
-    :lang(ka) h1.ka-title { font-size: clamp(34px, 10vw, 56px); }
-  }
-  @media (max-width: 480px) {
-    .logo span { display: none; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .card, .btn { transition: none; }
-  }
+  /* საერთო: ინფო პანელი, ბარათები */
+  .panel { border: 4px solid var(--bone); background: var(--panel); box-shadow: 8px 8px 0 var(--red); }
+  .page-head { padding: 72px var(--pad) 48px; max-width: 1440px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+  .page-head h1 { margin: 0; --fs: 40px; line-height: 1.2; color: var(--red); text-shadow: 4px 4px 0 var(--bone); }
+  .page-head p { margin: 0; max-width: 760px; font-size: 18px; color: var(--dim); }
+  .kicker { --fs: 12px; color: var(--red); }
+  @media (max-width: 760px) { .page-head { padding-top: 48px; } .page-head h1 { --fs: 24px; } }
 </style>

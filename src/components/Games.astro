@@ -1,15 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
 import GameCard from './GameCard.astro';
-import { t, origin, games } from '../data.js';
+import { t, ui, caps, origin, games, levelMap } from '../data.js';
 
 const { lang } = Astro.props;
 const c = t[lang];
+const u = ui[lang];
+const C = (s) => caps(lang, s);
+const ordered = levelMap.map((m) => games.find((g) => g.slug === m.slug));
 
 const list = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
-  itemListElement: games.map((g, i) => ({
+  itemListElement: ordered.map((g, i) => ({
     '@type': 'ListItem',
     position: i + 1,
     name: g.name,
@@ -18,18 +21,17 @@ const list = {
 };
 ---
 <Base lang={lang} path="/games/" title={c.games.pageTitle} description={c.games.pageDesc} jsonld={[list]} crumbs={[{ name: c.nav.games, path: '/games/' }]}>
-  <section class="line">
-    <div class="wrap page-head">
-      <p class="kicker label"><i></i>{c.games.pageKicker}</p>
-      <h1 class="display ka-title">{c.games.pageHeading}</h1>
-      <p class="lead">{c.games.pageLead}</p>
-    </div>
-  </section>
-  <section>
-    <div class="wrap section">
-      <div class="games">
-        {games.map((g) => <GameCard game={{ ...g, wide: false }} lang={lang} />)}
-      </div>
-    </div>
-  </section>
+  <header class="page-head">
+    <span class="px t kicker">{C(c.games.pageKicker)}</span>
+    <h1 class="px t">{C(c.games.pageHeading)}</h1>
+    <p>{c.games.pageLead}</p>
+  </header>
+  <div class="wrap grid">
+    {ordered.map((g) => <GameCard game={g} lang={lang} />)}
+  </div>
 </Base>
+
+<style>
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 32px; padding-bottom: 112px; }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; padding-bottom: 64px; } }
+</style>

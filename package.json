@@ -10,9 +10,8 @@
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",
     "@fontsource-variable/noto-sans-georgian": "^5.3.2",
-    "@fontsource/anton": "^5.3.1",
-    "@fontsource/barlow": "^5.3.1",
-    "@fontsource/chakra-petch": "^5.3.1",
+    "@fontsource-variable/space-grotesk": "^5.3.1",
+    "@fontsource/press-start-2p": "^5.3.1",
     "astro": "^7.4.14"
   }
 }

@@ -493,3 +493,73 @@ export const t = {
     },
   },
 };
+
+// ახალი დიზაინის (F — Level select) ტექსტები.
+export const ui = {
+  ka: {
+    nav: { levels: 'დონეები', games: 'თამაშები', studio: 'სტუდია', contact: 'კონტაქტი' },
+    pause: 'პაუზის მენიუ', paused: 'პაუზა', resume: 'გაგრძელება', language: 'ენა', close: 'დახურვა',
+    lives: 'დარჩენილი სიცოცხლე: 3. პროგრესი არ ინახება. ეს ვებსაიტია.',
+    select: 'აირჩიე თამაში',
+    intro: 'პატარა ქართული სტუდია, რომელიც უცნაურ თამაშებს აკეთებს. აირჩიე დონე.',
+    level: 'დონე', you: 'შენ', more: 'ვრცლად', soon: 'მალე', boss: 'ბოსი', pick: 'აირჩიე დონე',
+    warn: 'ყურადღება: ბოსი ახლოვდება', warnShort: 'ბოსი ახლოვდება',
+    bossMeta: 'ფინალური ბოსი · STEAM · თარიღი მალე',
+    forms: 'მოსაპარი ფორმები', formNames: ['ორკი ბელადი', 'ლიჩი', 'ჭირის ვირთხა'],
+    toxin: 'ტოქსინი', overfill: 'არ გადაავსო', toxinAria: 'ტოქსინის შკალა',
+    wishSteam: 'WISHLIST STEAM-ზე', aboutGame: 'თამაშის შესახებ',
+    credits: 'ტიტრები',
+    rows: [['სტუდია', 'ANTI-GAMING'], ['ბაზა', 'საქართველო'], ['პირველი STEAM თამაში', 'მუშავდება'], ['უფასო თამაშები ITCH.IO-ზე', '05'], ['ნორმალური თამაშები', '00']],
+    creditsMore: 'სტუდიის შესახებ',
+    mode: '2 მოთამაშის რეჟიმი', join: 'შემოგვიერთდი',
+    joinIntro: 'დევლოგები, ტრეილერები და ხანდახან დაწყევლილი სქრინშოტი. აირჩიე სერვერი.',
+    tiles: { Facebook: 'სიახლეები და მესიჯები', YouTube: 'დევლოგები და ტრეილერები', 'itch.io': 'უფასო თამაშები', Steam: 'Wishlist და ფლეიტესტი' },
+    follow: 'გამოიწერე სტუდია STEAM-ზე', ping: 'გაიგე პირველმა, როცა ბოსთან ბრძოლა გაიხსნება.',
+    cont: 'გავაგრძელოთ?', yes: 'კი — WISHLIST', playItch: 'ითამაშე უფასოდ ITCH-ზე',
+    bug: 'ბაგი იპოვე? დაგვიტოვე კომენტარი itch.io-ზე ან მოგვწერე', bugLink: 'Facebook-ზე',
+    thanks: 'მადლობა, რომ ითამაშე',
+    gameOver: 'თამაში დასრულდა', lost: 'ეს გვერდი არ არსებობს — ან ბოსმა შეჭამა.', home: 'მთავარზე დაბრუნება',
+    moveList: 'მექანიკები', stats: 'სტატისტიკა', prev: 'წინა დონე', next: 'შემდეგი დონე',
+  },
+  en: {
+    nav: { levels: 'Levels', games: 'Games', studio: 'Studio', contact: 'Contact' },
+    pause: 'Pause menu', paused: 'Paused', resume: 'Resume', language: 'Language', close: 'Close',
+    lives: 'Lives left: 3. Progress is not saved. It’s a website.',
+    select: 'Select your game',
+    intro: 'A small studio from Georgia making strange games. Pick a level.',
+    level: 'Level', you: 'You', more: 'More', soon: 'Coming soon', boss: 'Boss', pick: 'Select level',
+    warn: 'Warning: boss approaching', warnShort: 'Boss approaching',
+    bossMeta: 'Final boss · Steam · Date TBA',
+    forms: 'Forms to steal', formNames: ['Orc Warlord', 'Lich', 'Plague Rat'],
+    toxin: 'Toxin', overfill: 'Don’t overfill', toxinAria: 'Toxin gauge',
+    wishSteam: 'Wishlist on Steam', aboutGame: 'About the game',
+    credits: 'Credits',
+    rows: [['Studio', 'ANTI-GAMING'], ['Home base', 'Georgia'], ['First Steam game', 'In production'], ['Free games on itch.io', '05'], ['Normal games made', '00']],
+    creditsMore: 'About the studio',
+    mode: '2 player mode', join: 'Join the party',
+    joinIntro: 'Devlogs, trailers and the occasional cursed screenshot. Pick a server.',
+    tiles: { Facebook: 'News & messages', YouTube: 'Devlogs & trailers', 'itch.io': 'Free games', Steam: 'Wishlist & playtest' },
+    follow: 'Follow the studio on Steam', ping: 'Get pinged the day the boss fight opens.',
+    cont: 'Continue?', yes: 'Yes — Wishlist', playItch: 'Play free on itch',
+    bug: 'Found a bug? Leave a comment on itch.io or message us', bugLink: 'on Facebook',
+    thanks: 'Thank you for playing',
+    gameOver: 'Game over', lost: 'This page doesn’t exist — or the boss ate it.', home: 'Back to start',
+    moveList: 'Move list', stats: 'Stats', prev: 'Previous level', next: 'Next level',
+  },
+};
+
+// დონეების რუკა: თამაშის slug → კოდი და ხატულა.
+export const levelMap = [
+  { slug: 'scrap-inspector', code: '1-1', art: 'scrap', x: 170, y: 400 },
+  { slug: 'hellven', code: '1-2', art: 'hellven', x: 430, y: 250 },
+  { slug: 'sunrise', code: '1-3', art: 'sunrise', x: 690, y: 400 },
+  { slug: 'they', code: '1-4', art: 'they', x: 950, y: 250 },
+  { slug: 'laundry-defender', code: '1-5', art: 'laundry', x: 1180, y: 400 },
+  { slug: 'plague-doctor-vs-the-profane', code: 'BOSS', art: 'boss', x: 1300, y: 147 },
+];
+
+// ქართული სათაურები მთავრულით, ინგლისური — დიდი ასოებით.
+export const caps = (lang, s) =>
+  lang === 'ka'
+    ? [...s].map((ch) => { const c = ch.codePointAt(0); return c >= 0x10d0 && c <= 0x10fa ? String.fromCodePoint(c + 0xbc0) : ch; }).join('')
+    : s.toUpperCase();

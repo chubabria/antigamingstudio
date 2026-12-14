@@ -1,16 +1,25 @@
 ---
 import Base from '../layouts/Base.astro';
 import GameCard from './GameCard.astro';
-import { t, origin, games } from '../data.js';
+import LevelIcon from './LevelIcon.astro';
+import { t, ui, caps, origin, games, levelMap } from '../data.js';
 
 const { lang, slug } = Astro.props;
 const c = t[lang];
+const u = ui[lang];
+const C = (s) => caps(lang, s);
 const g = games.find((x) => x.slug === slug);
 const d = g[lang];
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const url = (p) => base + c.prefix + p;
 const path = `/games/${g.slug}/`;
-const others = games.filter((x) => x.slug !== slug).slice(0, 3);
+const idx = levelMap.findIndex((m) => m.slug === slug);
+const lv = levelMap[idx];
+const isBoss = lv.code === 'BOSS';
+const prev = idx > 0 ? games.find((x) => x.slug === levelMap[idx - 1].slug) : null;
+const next = idx < levelMap.length - 1 ? games.find((x) => x.slug === levelMap[idx + 1].slug) : null;
+const others = levelMap.filter((m) => m.slug !== slug).slice(0, 3).map((m) => games.find((x) => x.slug === m.slug));
+const cta = isBoss ? 'Wishlist' : d.cta ?? c.game.on(g.store);
 
 const schema = {
   '@context': 'https://schema.org',
@@ -28,71 +37,101 @@ const schema = {
   publisher: { '@id': origin + '/#org' },
   sameAs: g.href,
 };
+const stats = [
+  [c.game.status, d.status],
+  [c.game.genre, g.genre],
+  [c.game.platform, 'Windows PC'],
+  [c.game.store, g.store, g.href],
+  [c.game.developer, 'Anti-Gaming Studio', url('/studio/')],
+];
 ---
-<Base
-  lang={lang}
-  path={path}
-  title={`${d.seoTitle} | Anti-Gaming Studio`}
-  description={d.seoDesc}
-  image={g.img}
-  jsonld={[schema]}
-  crumbs={[{ name: c.nav.games, path: '/games/' }, { name: g.name, path }]}
->
-  <section class="line">
-    <div class="wrap page-head">
-      <a class="crumb label" href={url('/games/')}>{c.game.back}</a>
-      <p class="kicker label"><i></i>{d.tag}</p>
-      <h1 class="display">{g.name}</h1>
+<Base lang={lang} path={path} title={`${d.seoTitle} | Anti-Gaming Studio`} description={d.seoDesc} image={g.img} jsonld={[schema]} crumbs={[{ name: c.nav.games, path: '/games/' }, { name: g.name, path }]}>
+  <div class="bar wrap">
+    <a class="px t back" style="--fs:12px" href={url('/games/')}>◀ {C(c.nav.games)}</a>
+    <span class="px t red" style="--fs:12px">{isBoss ? C(u.boss) + ' · STEAM' : `${C(u.level)} ${lv.code}`}</span>
+  </div>
+
+  <section class="hero wrap">
+    <div class="shot"><img src={base + g.img} alt={`${g.name} — ${d.tag}`} /></div>
+    <div class="intro">
+      <span class="tile" data-art={lv.art} aria-hidden="true"><LevelIcon art={lv.art} size={72} /></span>
+      <h1 class="px">{g.name.toUpperCase()}</h1>
+      <span class="muted">{d.tag}</span>
       <p class="lead">{d.text}</p>
-      <p><a class="btn primary" href={g.href} target="_blank" rel="noopener">{d.cta ?? c.game.on(g.store)} ↗</a></p>
+      <div><a class="btn px t" style="--fs:14px" href={g.href} target="_blank" rel="noopener">▶ {C(cta)}</a></div>
     </div>
   </section>
 
-  <section class="line">
-    <div class="wrap section detail">
-      <div class="detail-main">
-        <img src={base + g.img} alt={`${g.name} — ${d.tag}`} />
-        <div class="prose">{d.long.map((p) => <p>{p}</p>)}</div>
-        <h2 class="display">{d.featuresTitle}</h2>
-        <ul class="features">{d.features.map((f) => <li>{f}</li>)}</ul>
-      </div>
-      <dl class="facts">
-        <div><dt class="label">{c.game.status}</dt><dd>{d.status}</dd></div>
-        <div><dt class="label">{c.game.genre}</dt><dd>{g.genre}</dd></div>
-        <div><dt class="label">{c.game.platform}</dt><dd>Windows PC</dd></div>
-        <div><dt class="label">{c.game.store}</dt><dd><a href={g.href} target="_blank" rel="noopener">{g.store} ↗</a></dd></div>
-        <div><dt class="label">{c.game.developer}</dt><dd><a href={url('/studio/')}>Anti-Gaming Studio</a></dd></div>
+  <section class="detail wrap">
+    <div class="main">
+      <div class="prose">{d.long.map((p) => <p>{p}</p>)}</div>
+      <h2 class="px t" style="--fs:20px">{C(d.featuresTitle)}</h2>
+      <ol class="moves">
+        {d.features.map((f, i) => <li><span class="px gold" style="--fs:12px">{String(i + 1).padStart(2, '0')}</span><span>{f}</span></li>)}
+      </ol>
+    </div>
+    <aside class="panel stats" aria-label={u.stats}>
+      <span class="px t red" style="--fs:12px">{C(u.stats)}</span>
+      <dl>
+        {stats.map(([k, v, href]) => (
+          <div><dt class="px t" style="--fs:12px">{C(k)}</dt><dd>{href ? <a href={href} target={href.startsWith('http') ? '_blank' : undefined} rel="noopener">{v}</a> : v}</dd></div>
+        ))}
       </dl>
-    </div>
+    </aside>
   </section>
 
-  <section>
-    <div class="wrap section">
-      <h2 class="display" style="margin-bottom: 36px">{c.game.other}</h2>
-      <div class="games">
-        {others.map((x) => <GameCard game={{ ...x, wide: false }} lang={lang} />)}
-      </div>
-    </div>
+  <nav class="steps wrap" aria-label={c.game.other}>
+    {prev ? <a class="px t" style="--fs:12px" href={url(`/games/${prev.slug}/`)}>◀ {C(u.prev)}<span class="nm">{prev.name}</span></a> : <span></span>}
+    {next && <a class="px t right" style="--fs:12px" href={url(`/games/${next.slug}/`)}>{C(u.next)} ▶<span class="nm">{next.name}</span></a>}
+  </nav>
+
+  <section class="others wrap">
+    <h2 class="px t section-title" style="--fs:24px">{C(c.game.other)}</h2>
+    <div class="grid">{others.map((x) => <GameCard game={x} lang={lang} />)}</div>
   </section>
 </Base>
 
 <style>
-  h1 { font-weight: 400; font-size: clamp(44px, 5.6vw, 80px); }
-  .detail { display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start; }
-  .detail-main { flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 32px; }
-  .detail-main img { width: 100%; height: auto; border: 1px solid var(--line-2); }
-  .detail-main h2 { font-size: clamp(28px, 3vw, 40px); margin-top: 8px; }
-  .features { list-style: none; display: flex; flex-direction: column; gap: 14px; max-width: 760px; color: var(--soft); font-size: 18px; }
-  .features li { padding-left: 22px; position: relative; }
-  .features li::before { content: ''; position: absolute; left: 0; top: 0.6em; width: 8px; height: 8px; background: var(--red); }
-  .facts { flex: 0 1 300px; display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line-2); padding: 8px 24px; }
-  .facts div { padding: 16px 0; border-top: 1px solid var(--line-2); }
-  .facts div:first-child { border-top: 0; }
-  .facts dt { font-size: 12px; letter-spacing: 0.12em; color: var(--muted); margin-bottom: 4px; }
-  .facts dd { font-weight: 600; }
-  .facts a { color: var(--red-text); }
-  .facts a:hover { color: #ff7a7a; }
-  @media (max-width: 900px) {
-    .facts { flex: 1 1 100%; }
+  .bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 32px; padding-bottom: 8px; }
+  .back { color: var(--bone); text-decoration: none; padding: 10px 0; }
+  .back:hover { color: var(--red); }
+  .hero { display: flex; gap: 48px; align-items: center; padding-top: 32px; padding-bottom: 72px; }
+  .shot { flex: 0 1 720px; border: 8px solid var(--bone); box-shadow: 12px 12px 0 var(--red); background: #180D0E; }
+  .shot img { width: 100%; height: auto; }
+  .intro { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+  .tile { width: 72px; height: 72px; border: 4px solid var(--bone); display: flex; align-items: center; justify-content: center; }
+  [data-art='scrap'] { background: #1A1710; } [data-art='hellven'] { background: #18111A; } [data-art='sunrise'] { background: #1C150C; }
+  [data-art='they'] { background: #0C1618; } [data-art='laundry'] { background: #0E1322; } [data-art='boss'] { background: var(--red); }
+  h1 { margin: 0; --fs: 32px; line-height: 1.35; color: var(--red); text-shadow: 4px 4px 0 var(--bone); }
+  .lead { margin: 0; font-size: 19px; color: var(--soft); }
+  .detail { display: flex; gap: 56px; align-items: flex-start; padding-bottom: 72px; }
+  .main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 28px; }
+  .prose p { margin: 0 0 16px; max-width: 760px; font-size: 18px; color: var(--soft); }
+  h2 { margin: 8px 0 0; }
+  .moves { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0; max-width: 820px; border-top: 4px solid var(--line-2); }
+  .moves li { display: flex; gap: 20px; align-items: baseline; padding: 18px 0; border-bottom: 4px solid var(--line-2); font-size: 17px; color: var(--soft); }
+  .stats { flex: 0 0 340px; padding: 24px; display: flex; flex-direction: column; gap: 16px; position: sticky; top: 160px; }
+  dl { margin: 0; }
+  dl div { padding: 14px 0; border-top: 4px dotted var(--line); }
+  dt { color: var(--muted); margin-bottom: 6px; line-height: 1.3; }
+  dd { margin: 0; font-weight: 700; }
+  dd a { color: var(--red); }
+  .steps { display: flex; justify-content: space-between; gap: 24px; padding-top: 32px; padding-bottom: 32px; border-top: 4px solid var(--line-2); border-bottom: 4px solid var(--line-2); }
+  .steps a { display: flex; flex-direction: column; gap: 10px; color: var(--red); text-decoration: none; line-height: 1.2; }
+  .steps a.right { text-align: right; }
+  .steps .nm { font-family: var(--body); font-size: 18px; font-weight: 700; color: var(--bone); letter-spacing: 0; font-stretch: 100%; }
+  .others { padding-top: 72px; padding-bottom: 112px; display: flex; flex-direction: column; gap: 40px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 32px; }
+  @media (max-width: 1100px) {
+    .hero, .detail { flex-direction: column; align-items: stretch; gap: 32px; }
+    .stats { flex: none; position: static; }
+  }
+  @media (max-width: 760px) {
+    h1 { --fs: 20px; }
+    .shot { border-width: 6px; box-shadow: 8px 8px 0 var(--red); }
+    .lead, .prose p { font-size: 16px; }
+    .others { padding-bottom: 64px; }
+    .grid { grid-template-columns: 1fr; }
+    .steps .nm { font-size: 15px; }
   }
 </style>
