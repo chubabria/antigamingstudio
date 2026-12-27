@@ -4,6 +4,7 @@ import '@fontsource-variable/space-grotesk';
 import '@fontsource-variable/noto-sans-georgian/wdth.css';
 import Logo from '../components/Logo.astro';
 import { t, ui, caps, origin, steam, itch, links } from '../data.js';
+import { press } from '../press.js';
 
 // path: გვერდის მისამართი ენის პრეფიქსის გარეშე, მაგ. '/' ან '/studio/'
 const { lang, path = '/', title, description, image = '/img/logo.jpg', jsonld = [], crumbs = [] } = Astro.props;
@@ -131,6 +132,7 @@ const nav = [
           {links.map((l) => <a class="px" href={l.href} target="_blank" rel="noopener">{l.name.toUpperCase()}</a>)}
           <a class="px t gold" style="--fs:12px" href={url('/games/')}>{C(u.nav.games)}</a>
           <a class="px t gold" style="--fs:12px" href={url('/studio/')}>{C(u.nav.studio)}</a>
+          <a class="px t gold" style="--fs:12px" href={url('/press/')}>{C(press[lang].nav)}</a>
         </nav>
       </div>
       <div class="foot-row foot-bottom">

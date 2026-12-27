@@ -377,7 +377,7 @@ export const t = {
         },
         {
           q: 'როგორ დაგიკავშირდეთ?',
-          a: 'მოგვწერე Facebook-ზე ან დაგვიტოვე კომენტარი თამაშის itch.io გვერდზე.',
+          a: 'მოთამაშეები: support@antigamingstudio.ge. პრესა და კრეატორები: press@antigamingstudio.ge. შეგიძლია Facebook-ზეც მოგვწერო.',
         },
       ],
       cta: 'ნახე ჩვენი თამაშები',
@@ -482,7 +482,7 @@ export const t = {
         },
         {
           q: 'How do I contact you?',
-          a: 'Message us on Facebook or leave a comment on a game’s itch.io page.',
+          a: 'Players: support@antigamingstudio.ge. Press and creators: press@antigamingstudio.ge. You can also message us on Facebook.',
         },
       ],
       cta: 'See our games',
