@@ -27,7 +27,7 @@ export const art = [
   ['keyart_wide.webp', 'Key art, no text · 3840×1240', 'მთავარი არტი, ტექსტის გარეშე · 3840×1240', 'wide'],
   ['keyart_header.webp', 'Header with logo · 920×430', 'ჰედერი ლოგოთი · 920×430', ''],
   ['keyart_vertical.webp', 'Vertical key art · 748×896', 'ვერტიკალური არტი · 748×896', 'tall'],
-  ['logo_white.png', 'Logo, white, transparent PNG', 'ლოგო, თეთრი, გამჭვირვალე PNG', 'logo'],
+  ['logo_white.png', 'Logo, white, transparent PNG', 'ლოგო, თეთრი, გამჭვირვალე PNG', 'lockup'],
 ];
 
 export const press = {
