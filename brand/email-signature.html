@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anti-Gaming Studio: ელფოსტის ხელმოწერა</title>
+<style>
+  body { margin: 0; font: 16px/1.5 Arial, sans-serif; background: #e9e9ec; color: #18181b; }
+  main { max-width: 680px; margin: 0 auto; padding: 32px 16px; }
+  h1 { font-size: 22px; } h2 { font-size: 16px; margin: 28px 0 8px; }
+  .mail { background: #fff; padding: 24px; border-radius: 8px; overflow-x: auto; }
+  .night { background: #1f1f1f; }
+  button { font: 700 15px Arial, sans-serif; padding: 12px 18px; margin-top: 12px; border: 0; background: #e00000; color: #fff; cursor: pointer; }
+</style>
+</head>
+<body>
+<main>
+<h1>ელფოსტის ხელმოწერა</h1>
+<p>დააკოპირე და Gmail-ის Settings → Signature ველში ჩასვი.</p>
+
+<h2>chuba@antigamingstudio.ge</h2>
+<div class="mail" id="s1">
+<table cellpadding="0" cellspacing="0" border="0" bgcolor="#000000" style="border-collapse:collapse;background-color:#000000;font-family:Arial,Helvetica,sans-serif"><tr>
+<td bgcolor="#000000" style="padding:14px 18px 14px 16px;vertical-align:middle;background-color:#000000;border-left:5px solid #ff3b3b"><a href="https://antigamingstudio.ge/"><img src="https://antigamingstudio.ge/img/email-logo.png" width="104" height="99" alt="Anti-Gaming Studio" style="display:block;border:0"></a></td>
+<td bgcolor="#000000" style="padding:14px 28px 14px 4px;vertical-align:middle;background-color:#000000">
+<div style="font-size:19px;line-height:25px;font-weight:bold;color:#ffffff">David Chubabria</div>
+<div style="font-size:12px;line-height:18px;font-weight:bold;letter-spacing:1.5px;color:#ff3b3b">ANTI-GAMING STUDIO</div>
+<div style="font-size:13px;line-height:20px;padding-top:6px;color:#a1a1aa"><a href="mailto:chuba@antigamingstudio.ge" style="color:#f4f4f6;text-decoration:none">chuba@antigamingstudio.ge</a> &nbsp;·&nbsp; <a href="https://antigamingstudio.ge/" style="color:#f4f4f6;text-decoration:none">antigamingstudio.ge</a></div>
+<div style="font-size:13px;line-height:20px;color:#ff3b3b"><a href="https://store.steampowered.com/app/3713680/Plague_Doctor_VS_The_Profane/" style="color:#ff3b3b;font-weight:bold;text-decoration:none">Wishlist Plague Doctor VS The Profane on Steam</a></div>
+</td></tr></table>
+</div>
+<button data-copy="s1">დააკოპირე chuba@</button>
+
+<h2>info@antigamingstudio.ge</h2>
+<div class="mail" id="s2">
+<table cellpadding="0" cellspacing="0" border="0" bgcolor="#000000" style="border-collapse:collapse;background-color:#000000;font-family:Arial,Helvetica,sans-serif"><tr>
+<td bgcolor="#000000" style="padding:14px 18px 14px 16px;vertical-align:middle;background-color:#000000;border-left:5px solid #ff3b3b"><a href="https://antigamingstudio.ge/"><img src="https://antigamingstudio.ge/img/email-logo.png" width="104" height="99" alt="Anti-Gaming Studio" style="display:block;border:0"></a></td>
+<td bgcolor="#000000" style="padding:14px 28px 14px 4px;vertical-align:middle;background-color:#000000">
+<div style="font-size:19px;line-height:25px;font-weight:bold;color:#ffffff">Anti-Gaming Studio</div>
+<div style="font-size:13px;line-height:20px;padding-top:6px;color:#a1a1aa"><a href="mailto:info@antigamingstudio.ge" style="color:#f4f4f6;text-decoration:none">info@antigamingstudio.ge</a> &nbsp;·&nbsp; <a href="https://antigamingstudio.ge/" style="color:#f4f4f6;text-decoration:none">antigamingstudio.ge</a></div>
+<div style="font-size:13px;line-height:20px;color:#ff3b3b"><a href="https://store.steampowered.com/app/3713680/Plague_Doctor_VS_The_Profane/" style="color:#ff3b3b;font-weight:bold;text-decoration:none">Wishlist Plague Doctor VS The Profane on Steam</a></div>
+</td></tr></table>
+</div>
+<button data-copy="s2">დააკოპირე info@</button>
+
+<h2>მუქ ფონზე დაახლოებით ასე გამოჩნდება</h2>
+<div class="mail night" id="dark"></div>
+</main>
+<script>
+  document.getElementById('dark').innerHTML = document.getElementById('s1').innerHTML;
+  document.querySelectorAll('[data-copy]').forEach(function (b) {
+    var label = b.textContent;
+    b.addEventListener('click', function () {
+      var r = document.createRange(), s = getSelection();
+      r.selectNodeContents(document.getElementById(b.dataset.copy));
+      s.removeAllRanges(); s.addRange(r);
+      var ok = document.execCommand('copy');
+      s.removeAllRanges();
+      b.textContent = ok ? 'დაკოპირდა' : 'ვერ დაკოპირდა';
+      setTimeout(function () { b.textContent = label; }, 1800);
+    });
+  });
+</script>
+</body>
+</html>
