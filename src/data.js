@@ -61,55 +61,6 @@ export const games = [
     },
   },
   {
-    slug: 'scrap-inspector',
-    name: 'Scrap Inspector',
-    img: '/img/scrap-inspector.webp',
-    href: 'https://chubabria.itch.io/scrap-inspector',
-    store: 'itch.io',
-    wide: true,
-    genre: 'Simulation',
-    ka: {
-      badge: 'უფასო ფლეიტესტი',
-      tag: 'პირველი პირის ინსპექცია და ვაჭრობა · Windows',
-      status: 'მზადდება · უფასო ფლეიტესტი',
-      text: 'იყიდე ჯართი უცნობებისგან. გამოიჭირე მატყუარები. დატოვე პლანეტა. დაასკანერე, გაბურღე, გააბლეფე გამყიდველი — სანამ ქარიშხალი და რადიაცია დაგეწევა.',
-      cta: 'ჩამოტვირთე უფასოდ',
-      seoTitle: 'Scrap Inspector — უფასო სიმულატორი ქართული ინდი სტუდიისგან',
-      seoDesc: 'Scrap Inspector — პირველი პირის ინსპექციისა და ვაჭრობის თამაში. შეამოწმე ჯართი, გამოიჭირე მატყუარა გამყიდველები. უფასო ფლეიტესტი Windows-ზე.',
-      long: [
-        'ყოველი ტესტი დროა, დრო კი რადიაციაა. მუშაობ დალუქულ საინსპექციო ჯიხურში, გამყიდველი მინის მიღმა გელოდება. ყოველი დამატებითი ტესტი მეტ მტკიცებულებას გაძლევს, მაგრამ რადიაცია იზრდება.',
-        'შეამოწმე ჯართი, შეადარე მაჩვენებლები და დადე გარიგება — ან უარი თქვი. ზოგი გამყიდველი იტყუება, ზოგმა კი უბრალოდ არ იცის, რა უჭირავს ხელში.',
-      ],
-      featuresTitle: 'თამაშის მექანიკები',
-      features: [
-        'ათი ხელსაწყო: აწონე, დაასკანერე, გაანათე, ჩართე ან გაბურღე ნივთი. არცერთი ხელსაწყო არ გეუბნება „ყალბია" — პასუხი ერთმანეთთან შეუსაბამო მაჩვენებლებშია.',
-        'ორი მონიტორი: ერთზე შენი გაზომვებია, მეორეზე — გამყიდველის ნათქვამი და ის, რაც მისგან დადასტურდა.',
-        'ბლეფი და ვაჭრობა: დაჭერილი ტყუილი ფასს აგდებს, დამტკიცებული ყალბი კი ჯართის ფასად იყიდება.',
-        'თამაში რამდენიმე დღეში ერთხელ ახლდება; სრული ჩანაწერები itch.io-ს დევლოგშია.',
-      ],
-    },
-    en: {
-      badge: 'Free playtest',
-      tag: 'First-person inspection & trading · Windows',
-      status: 'In development · Free playtest',
-      text: 'Buy salvage from strangers. Catch the liars. Get off the planet. Scan it, drill it, bluff the seller — before the storm and the radiation catch up with you.',
-      cta: 'Download free',
-      seoTitle: 'Scrap Inspector — free inspection & trading sim',
-      seoDesc: 'Scrap Inspector is a first-person inspection and trading game. Test the scrap, catch lying sellers, get off the planet. Free Windows playtest.',
-      long: [
-        'Every test costs time. Time is radiation. You work from a sealed inspection booth while the seller waits behind the glass. Each extra test buys you evidence, while the radiation keeps rising.',
-        'Inspect scrap, compare readings and make a deal — or walk away. Some sellers lie; some just don’t know what they have.',
-      ],
-      featuresTitle: 'How it plays',
-      features: [
-        'Ten tools: weigh, scan, probe, light, power up or drill the item. No tool says “fake” — the clues are in the readings that disagree.',
-        'Two monitors: one shows what your tools measured, the other everything the seller claimed and which of it held up.',
-        'Bluffing and haggling: a caught lie hits the price, and a proven fake is priced like scrap.',
-        'Updated every few days, with full notes in the itch.io devlog.',
-      ],
-    },
-  },
-  {
     slug: 'hellven',
     name: 'Hellven',
     img: '/img/hellven.webp',
@@ -308,7 +259,7 @@ export const t = {
       all: 'სრული itch.io გვერდი',
       cta: 'გაიგე მეტი →',
       pageTitle: 'თამაშები — ქართული ინდი თამაშები | Anti-Gaming Studio',
-      pageDesc: 'Anti-Gaming Studio-ს ყველა თამაში: Plague Doctor VS The Profane Steam-ზე და უფასო ინდი თამაშები itch.io-ზე — ჰორორი, თავსატეხი, პლატფორმერი, სიმულატორი.',
+      pageDesc: 'Anti-Gaming Studio-ს ყველა თამაში: Plague Doctor VS The Profane Steam-ზე და უფასო ინდი თამაშები itch.io-ზე — ჰორორი, თავსატეხი, პლატფორმერი, შუტერი.',
       pageKicker: 'ქართული ინდი თამაშები',
       pageHeading: 'ჩვენი თამაშები',
       pageLead: 'ყველა თამაში, რომელიც Anti-Gaming Studio-მ შექმნა: ერთი დიდი პროექტი Steam-ისთვის და პატარა, უცნაური თამაშები, რომლებსაც უფასოდ ითამაშებ itch.io-ზე.',
@@ -343,21 +294,21 @@ export const t = {
           h: 'თამაშების შექმნა — როგორ ვმუშაობთ',
           p: [
             'თამაშების შექმნას იდეის სწრაფი შემოწმებით ვიწყებთ: ვაწყობთ პატარა სათამაშო პროტოტიპს და ვნახულობთ, სახალისოა თუ არა. თუ მექანიკა მუშაობს, ვერსიას ადრევე ვდებთ itch.io-ზე უფასოდ.',
-            'მოთამაშეები თამაშობენ, ტეხენ და გვწერენ, ჩვენ კი ვასწორებთ და ვაახლებთ. ასე მუშავდება Scrap Inspector, რომელიც რამდენიმე დღეში ერთხელ ახლდება.',
+            'მოთამაშეები თამაშობენ, ტეხენ და გვწერენ, ჩვენ კი ვასწორებთ და ვაახლებთ.',
           ],
         },
         {
           h: 'კრეატიული სტუდია უცნაური იდეებით',
           p: [
-            'ყოველი ჩვენი თამაში ერთ უჩვეულო იდეაზე დგას. Sunrise-ში სინათლე გკლავს და საკუთარ ჩრდილებს აშენებ. Hellven-ში სამოთხესა და ჯოჯოხეთს შორის გადაერთვები. Scrap Inspector-ში მატყუარა გამყიდველებს ხელსაწყოებით ამხელ. Plague Doctor VS The Profane-ში კი დამარცხებულ ბოსად გადაიქცევი.',
-            'ჟანრს არ ვეჯაჭვებით: გვაქვს hack-and-slash, ჰორორი, თავსატეხი-პლატფორმერი, სიმულატორი და არკადული შუტერი.',
+            'ყოველი ჩვენი თამაში ერთ უჩვეულო იდეაზე დგას. Sunrise-ში სინათლე გკლავს და საკუთარ ჩრდილებს აშენებ. Hellven-ში სამოთხესა და ჯოჯოხეთს შორის გადაერთვები. Plague Doctor VS The Profane-ში კი დამარცხებულ ბოსად გადაიქცევი.',
+            'ჟანრს არ ვეჯაჭვებით: გვაქვს hack-and-slash, ჰორორი, თავსატეხი-პლატფორმერი, სტელსი და არკადული შუტერი.',
           ],
         },
         {
           h: 'გეიმდეველოპმენტი: რაზე ვმუშაობთ ახლა',
           p: [
             'ჩვენი მთავარი პროექტია Plague Doctor VS The Profane — იზომეტრიული hack-and-slash, რომელიც Steam-ზე გამოვა. თამაშს ექნება ინტერფეისი, გახმოვანება და სუბტიტრები 30 ენაზე, ფლეიტესტი კი უკვე ღიაა Steam-ის გვერდზე.',
-            'პარალელურად ვავითარებთ Scrap Inspector-ს, რომლის უფასო ფლეიტესტი itch.io-ზე დევს. Sunrise და They გაკეთებულია Unreal Engine-ზე.',
+            'Sunrise და They გაკეთებულია Unreal Engine-ზე.',
           ],
         },
       ],
@@ -369,7 +320,7 @@ export const t = {
         },
         {
           q: 'სად შემიძლია ქართული სტუდიის თამაშების თამაში?',
-          a: 'Scrap Inspector, Hellven, Sunrise, They და Laundry Defender itch.io-ზე დევს. Plague Doctor VS The Profane Steam-ზე გამოვა.',
+          a: 'Hellven, Sunrise, They და Laundry Defender itch.io-ზე დევს. Plague Doctor VS The Profane Steam-ზე გამოვა.',
         },
         {
           q: 'როდის გამოვა Plague Doctor VS The Profane?',
@@ -413,7 +364,7 @@ export const t = {
       all: 'Full itch.io page',
       cta: 'Learn more →',
       pageTitle: 'Games — indie games from Georgia | Anti-Gaming Studio',
-      pageDesc: 'Every game by Anti-Gaming Studio: Plague Doctor VS The Profane on Steam and free indie games on itch.io — horror, puzzle, platformer and simulation.',
+      pageDesc: 'Every game by Anti-Gaming Studio: Plague Doctor VS The Profane on Steam and free indie games on itch.io — horror, puzzle, platformer and shooter.',
       pageKicker: 'Indie games from Georgia',
       pageHeading: 'Our games',
       pageLead: 'Everything Anti-Gaming Studio has made: one big project headed to Steam, and small, strange games you can play for free on itch.io.',
@@ -448,21 +399,21 @@ export const t = {
           h: 'How we make games',
           p: [
             'We start by testing the idea fast: we build a small playable prototype and see whether it is fun. If the mechanic works, we put it on itch.io early, for free.',
-            'Players play it, break it and tell us; we fix and update. That is how Scrap Inspector is being built, with an update every few days.',
+            'Players play it, break it and tell us; we fix and update.',
           ],
         },
         {
           h: 'A creative studio with strange ideas',
           p: [
-            'Each of our games stands on one unusual idea. In Sunrise the light kills you and you build your own shadows. In Hellven you shift between Heaven and Hell. In Scrap Inspector you expose lying sellers with your tools. In Plague Doctor VS The Profane you become the boss you just killed.',
-            'We are not tied to a genre: hack-and-slash, horror, puzzle-platformer, simulation and arcade shooter.',
+            'Each of our games stands on one unusual idea. In Sunrise the light kills you and you build your own shadows. In Hellven you shift between Heaven and Hell. In Plague Doctor VS The Profane you become the boss you just killed.',
+            'We are not tied to a genre: hack-and-slash, horror, puzzle-platformer, stealth and arcade shooter.',
           ],
         },
         {
           h: 'What we are working on',
           p: [
             'Our main project is Plague Doctor VS The Profane, an isometric hack-and-slash coming to Steam with interface, full audio and subtitles in 30 languages. The playtest is already open on its Steam page.',
-            'Alongside it we are developing Scrap Inspector, with a free playtest on itch.io. Sunrise and They were made in Unreal Engine.',
+            'Sunrise and They were made in Unreal Engine.',
           ],
         },
       ],
@@ -474,7 +425,7 @@ export const t = {
         },
         {
           q: 'Where can I play your games?',
-          a: 'Scrap Inspector, Hellven, Sunrise, They and Laundry Defender are on itch.io. Plague Doctor VS The Profane is coming to Steam.',
+          a: 'Hellven, Sunrise, They and Laundry Defender are on itch.io. Plague Doctor VS The Profane is coming to Steam.',
         },
         {
           q: 'When does Plague Doctor VS The Profane come out?',
@@ -509,7 +460,7 @@ export const ui = {
     toxin: 'ტოქსინი', overfill: 'არ გადაავსო', toxinAria: 'ტოქსინის შკალა',
     wishSteam: 'WISHLIST STEAM-ზე', aboutGame: 'თამაშის შესახებ',
     credits: 'ტიტრები',
-    rows: [['სტუდია', 'ANTI-GAMING'], ['ბაზა', 'საქართველო'], ['პირველი STEAM თამაში', 'მუშავდება'], ['უფასო თამაშები ITCH.IO-ზე', '05'], ['ნორმალური თამაშები', '00']],
+    rows: [['სტუდია', 'ANTI-GAMING'], ['ბაზა', 'საქართველო'], ['პირველი STEAM თამაში', 'მუშავდება'], ['უფასო თამაშები ITCH.IO-ზე', '04'], ['ნორმალური თამაშები', '00']],
     creditsMore: 'სტუდიის შესახებ',
     mode: '2 მოთამაშის რეჟიმი', join: 'შემოგვიერთდი',
     joinIntro: 'დევლოგები, ტრეილერები და ხანდახან დაწყევლილი სქრინშოტი. აირჩიე სერვერი.',
@@ -534,7 +485,7 @@ export const ui = {
     toxin: 'Toxin', overfill: 'Don’t overfill', toxinAria: 'Toxin gauge',
     wishSteam: 'Wishlist on Steam', aboutGame: 'About the game',
     credits: 'Credits',
-    rows: [['Studio', 'ANTI-GAMING'], ['Home base', 'Georgia'], ['First Steam game', 'In production'], ['Free games on itch.io', '05'], ['Normal games made', '00']],
+    rows: [['Studio', 'ANTI-GAMING'], ['Home base', 'Georgia'], ['First Steam game', 'In production'], ['Free games on itch.io', '04'], ['Normal games made', '00']],
     creditsMore: 'About the studio',
     mode: '2 player mode', join: 'Join the party',
     joinIntro: 'Devlogs, trailers and the occasional cursed screenshot. Pick a server.',
@@ -550,11 +501,10 @@ export const ui = {
 
 // დონეების რუკა: თამაშის slug → კოდი და ხატულა.
 export const levelMap = [
-  { slug: 'scrap-inspector', code: '1-1', art: 'scrap', x: 170, y: 400 },
-  { slug: 'hellven', code: '1-2', art: 'hellven', x: 430, y: 250 },
-  { slug: 'sunrise', code: '1-3', art: 'sunrise', x: 690, y: 400 },
-  { slug: 'they', code: '1-4', art: 'they', x: 950, y: 250 },
-  { slug: 'laundry-defender', code: '1-5', art: 'laundry', x: 1180, y: 400 },
+  { slug: 'hellven', code: '1-1', art: 'hellven', x: 190, y: 250 },
+  { slug: 'sunrise', code: '1-2', art: 'sunrise', x: 490, y: 400 },
+  { slug: 'they', code: '1-3', art: 'they', x: 790, y: 250 },
+  { slug: 'laundry-defender', code: '1-4', art: 'laundry', x: 1090, y: 400 },
   { slug: 'plague-doctor-vs-the-profane', code: 'BOSS', art: 'boss', x: 1300, y: 147 },
 ];
 

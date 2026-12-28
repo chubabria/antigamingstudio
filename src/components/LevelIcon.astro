@@ -4,7 +4,6 @@ const { art, size = 96 } = Astro.props;
 const iw = Math.round(size * 0.58), ih = Math.round(size * 0.47);
 const bw = Math.round(size * 0.78), bh = Math.round(size * 0.55);
 ---
-{art === 'scrap' && <svg width={iw} height={ih} viewBox="0 0 150 120" fill="none" stroke="#F2B544" stroke-width="8" aria-hidden="true"><circle cx="75" cy="60" r="42"></circle><path d="M75 6v20M75 94v20M21 60h20M109 60h20"></path></svg>}
 {art === 'hellven' && <svg width={iw} height={ih} viewBox="0 0 150 120" aria-hidden="true"><path d="M35 60a40 40 0 0 1 80 0z" fill="#F4F4F6"></path><path d="M35 60a40 40 0 0 0 80 0z" fill="#FF3B3B"></path></svg>}
 {art === 'sunrise' && <svg width={iw} height={ih} viewBox="0 0 150 120" fill="none" stroke="#F2B544" stroke-width="8" stroke-linecap="round" aria-hidden="true"><path d="M40 82a35 35 0 0 1 70 0"></path><path d="M75 30v-14M43 46l-10-10M107 46l10-10"></path><path d="M10 82h130"></path></svg>}
 {art === 'they' && <svg width={iw} height={ih} viewBox="0 0 150 120" fill="none" stroke="#5EEAD4" stroke-width="8" stroke-linejoin="round" aria-hidden="true"><path d="M55 44a20 20 0 0 1 40 0"></path><ellipse cx="75" cy="50" rx="48" ry="12"></ellipse><path d="M60 62l-16 46h62L90 62"></path></svg>}
